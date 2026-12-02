@@ -1,0 +1,53 @@
+PORTAFOLIO WEB - JUAN CARLOS ROJAS BACILIO
+
+CONTENIDO
+- index.html: portafolio con estética de ciberseguridad y terminal CLI interactiva.
+- Sección de línea de tiempo profesional.
+- Carrusel deslizable con 9 evidencias visuales (evidencias 01 a 09): desliza con el dedo, arrastra con el ratón, usa los botones ‹ › o las flechas del teclado. Al tocar una captura se abre un visor ampliado con navegación (flechas, deslizamiento y teclado).
+- Reto CLI de descubrimiento con laboratorio ficticio y esquema conceptual desbloqueable.
+
+COMANDOS DE LA CLI
+help, whoami, skills, experience, timeline, projects, evidence, education, contact, social, ls, history, clear.
+Reto: mission, scan 192.0.2.10, enum smb, connect public_docs, ls,
+cat network-inventory.txt, find planos, download planos-red-demo.pdf,
+status, exit y reset-lab. También admite open planos (después de desbloquearlo),
+open timeline, open projects, open evidence, open contact, open wifi-audit-gui
+y open bios-mod-suite.
+
+VISUALIZACIÓN LOCAL
+Abre index.html con Chrome, Edge o Firefox. La terminal es una interfaz de navegación
+profesional. El reto de ciberseguridad es una simulación local: no ejecuta comandos del sistema operativo, no realiza escaneos y no se conecta a la IP ficticia 192.0.2.10.
+
+PUBLICACIÓN EN GITHUB PAGES
+Sube index.html a la raíz del repositorio y configura Settings > Pages > Deploy from a
+branch > main > /(root). Después de cada actualización, vuelve a subir el index.html.
+
+IMÁGENES Y GALERÍA DE GOOGLE DRIVE
+Las fotos de perfil y las 9 evidencias originales usan URL de PhotoToURL proporcionadas por el autor.
+Además, la sección Evidencias incluye una galería incrustada en cuadrícula que muestra el contenido
+actual de esta carpeta de Google Drive:
+https://drive.google.com/drive/folders/1qu6vB9ZmAbhdEpN5Bxon36L00EaNmRJl?usp=drive_link
+
+IMPORTANTE: para que la galería se vea a cualquier visitante, abre Compartir en Google Drive y
+configura Acceso general como «Cualquier persona con el enlace» y el rol como «Lector». Si la carpeta
+permanece restringida, los visitantes sin permiso no podrán ver las imágenes dentro de la página.
+El botón «Abrir carpeta en Drive» queda como alternativa si Google no permite cargar la vista
+incrustada en algún navegador. La galería se sirve desde Drive y requiere conexión a Internet.
+
+Para alojar las imágenes dentro del propio sitio, descarga las fotos, guárdalas en assets/ y cambia
+los atributos src y href de cada tarjeta para que apunten a assets/nombre-de-imagen.ext.
+
+CRONOLOGÍA
+Las fechas visibles se basan en el CV facilitado: BIOS Mod Suite (2024–actualidad), SENATI
+y Sociedad Agrícola Virú (ago. 2025–actualidad), investigación de firmware (may. 2026–actualidad)
+y laboratorio de hardening MikroTik (may. 2026). La experiencia en WOS se muestra como hito
+sin fecha porque el periodo no está confirmado.
+
+RETO CLI
+La misión utiliza un host reservado para documentación (192.0.2.10) y simula una enumeración SMB, lectura de inventario y localización de un archivo de demostración. Al completar la secuencia se desbloquea un diagrama conceptual de comunicaciones y subsistemas de seguridad. No es el plano real de un inmueble ni muestra posiciones de cámaras, sensores, alarmas, racks o cableado. No publiques planos físicos reales sin autorización y sin eliminar detalles sensibles.
+
+SECCIÓN HACK THE BOX
+Se añadió el apartado “Certificaciones y logros técnicos” con enlaces a un Machine achievement de HTB Labs, un Academy achievement de HTB Academy, el perfil público y tres capturas de respaldo en ImgBB. Los logros se identifican como achievements de plataforma y no como certificaciones profesionales independientes.
+
+COMANDOS CLI AÑADIDOS
+certifications, htb y logros. También se puede utilizar open htb para navegar a la sección.

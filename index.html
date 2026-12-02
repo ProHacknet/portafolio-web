@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Portafolio de ciberseguridad y tecnología de Juan Carlos Rojas Bacilio. Explora su perfil profesional mediante una terminal CLI interactiva, proyectos y evidencias.">
+  <meta property="og:title" content="Juan Carlos Rojas Bacilio | Cybersecurity Portfolio">
+  <meta property="og:description" content="Explora mi perfil técnico, proyectos de software, redes, infraestructura y evidencias mediante una terminal interactiva.">
+  <meta property="og:type" content="website">
+  <title>JCRB | Cybersecurity & IT Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08111f;
+      --bg-soft: #0c192a;
+      --panel: rgba(16, 31, 51, .78);
+      --panel-solid: #102039;
+      --text: #eef5ff;
+      --muted: #a6b5ca;
+      --subtle: #71849e;
+      --line: rgba(166, 190, 222, .15);
+      --blue: #55a6ff;
+      --cyan: #65e0df;
+      --violet: #a78bfa;
+      --green: #6ee7b7;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% 5%, rgba(38, 112, 190, .18), transparent 34%),
+        radial-gradient(ellipse at 0% 38%, rgba(64, 95, 180, .10), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .eyebrow { color: var(--cyan); font-size: .76rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .gradient-text { background: linear-gradient(100deg, #8bc4ff 0%, #65e0df 52%, #b9a4ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .section { padding: 104px 0; position: relative; }
+    .section-head { max-width: 690px; margin-bottom: 42px; }
+    .section-head h2 { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.1; letter-spacing: -.045em; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+    .site-header { position: fixed; inset: 0 0 auto; z-index: 20; border-bottom: 1px solid transparent; transition: background .25s, border-color .25s; }
+    .site-header.scrolled { background: rgba(8, 17, 31, .86); backdrop-filter: blur(18px); border-color: var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; color: #071321; background: linear-gradient(135deg, var(--cyan), var(--blue)); box-shadow: 0 8px 24px rgba(74, 174, 255, .23); font-size: .87rem; }
+    .brand span:last-child { font-size: .97rem; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #c4d1e2; font-size: .88rem; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .nav-cta, .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 999px; padding: 12px 19px; font-size: .88rem; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s; }
+    .nav-cta, .button-primary { color: #061322; background: linear-gradient(110deg, #73e5df, #72baff); box-shadow: 0 10px 28px rgba(82, 173, 245, .2); }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(82, 173, 245, .27); }
+    .button-secondary { border: 1px solid rgba(177, 203, 236, .24); background: rgba(255,255,255,.035); color: var(--text); }
+    .menu-toggle { display: none; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); color: var(--text); cursor: pointer; }
+
+    .hero { min-height: 790px; padding: 158px 0 86px; display: flex; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 62px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(110, 231, 183, .23); border-radius: 999px; background: rgba(110, 231, 183, .06); color: #baf7df; font-size: .78rem; font-weight: 700; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(110,231,183,.11); }
+    .hero h1 { margin: 25px 0 18px; font-size: clamp(3.05rem, 6.3vw, 5.55rem); line-height: .99; letter-spacing: -.07em; max-width: 760px; }
+    .hero h1 span { display: block; }
+    .hero-copy { max-width: 630px; color: #afbed2; font-size: clamp(1rem, 1.7vw, 1.13rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 33px; color: var(--subtle); font-size: .83rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta svg { color: var(--cyan); }
+    .hero-art { position: relative; min-height: 450px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(420px, 100%); aspect-ratio: 1; border: 1px solid rgba(116, 177, 242, .17); border-radius: 50%; animation: rotate 34s linear infinite; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 24px var(--cyan); }
+    .orbit::before { top: 12%; left: 17%; }
+    .orbit::after { right: 7%; bottom: 23%; background: var(--violet); box-shadow: 0 0 24px var(--violet); }
+    .orbit.orbit-two { width: 330px; border-style: dashed; animation-direction: reverse; animation-duration: 48s; }
+    .hero-card { width: min(330px, 86%); min-height: 355px; position: relative; z-index: 1; border: 1px solid rgba(156, 190, 230, .25); border-radius: 28px; padding: 25px; background: linear-gradient(145deg, rgba(27, 54, 83, .93), rgba(10, 24, 42, .96)); box-shadow: 0 32px 90px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08); transform: rotate(3deg); }
+    .card-top { display: flex; justify-content: space-between; color: #9fb5cf; font-size: .73rem; }
+    .profile-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; width: min(250px, 100%); margin: 25px auto 18px; }
+    .profile-photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; border: 1px solid rgba(156, 190, 230, .3); background: linear-gradient(135deg, #70e2dc, #629bff 60%, #a68cff); box-shadow: 0 15px 38px rgba(45, 119, 190, .22); }
+    .profile-photo:nth-child(2) { transform: translateY(12px); }
+    .profile-caption { text-align: center; color: #8fa9c5; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 15px; }
+    .hero-card h3 { margin: 0; text-align: center; font-size: 1.16rem; letter-spacing: -.03em; }
+    .hero-card p { text-align: center; color: #9eb1c8; font-size: .82rem; margin: 5px 0 22px; }
+    .mini-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
+    .mini-tags span, .tag { padding: 6px 9px; border: 1px solid rgba(159, 190, 227, .17); border-radius: 999px; background: rgba(255,255,255,.035); color: #c7d7ea; font-size: .7rem; }
+    .float-chip { position: absolute; z-index: 2; padding: 11px 14px; border: 1px solid rgba(170, 202, 239, .2); border-radius: 14px; background: rgba(15, 34, 57, .92); color: #d9e7f8; box-shadow: var(--shadow); font-size: .78rem; font-weight: 750; backdrop-filter: blur(12px); }
+    .float-chip.one { top: 15%; right: 0; }
+    .float-chip.two { bottom: 13%; left: -1%; }
+    .float-chip b { color: var(--cyan); margin-right: 5px; }
+
+    .trust-strip { border-block: 1px solid var(--line); background: rgba(11, 25, 42, .54); }
+    .trust-inner { min-height: 91px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #9aadc5; font-size: .84rem; }
+    .trust-inner strong { color: #e4effc; font-size: .91rem; }
+    .trust-items { display: flex; flex-wrap: wrap; gap: 27px; }
+    .trust-items span { display: inline-flex; align-items: center; gap: 8px; }
+    .trust-items i { color: var(--cyan); font-style: normal; }
+
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: start; }
+    .about-highlight { padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(24, 49, 78, .72), rgba(12, 27, 46, .6)); box-shadow: var(--shadow); }
+    .about-highlight .big-number { font-size: 3.1rem; letter-spacing: -.07em; line-height: 1; color: var(--cyan); font-weight: 850; }
+    .about-highlight h3 { font-size: 1.05rem; margin: 12px 0 7px; }
+    .about-highlight p { color: var(--muted); font-size: .89rem; margin: 0; }
+    .about-copy h2 { margin: 10px 0 17px; font-size: clamp(2rem, 3.7vw, 3rem); line-height: 1.1; letter-spacing: -.05em; }
+    .about-copy p { color: var(--muted); margin: 0 0 16px; }
+    .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 27px; }
+    .principle { display: flex; align-items: center; gap: 11px; padding: 13px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line); color: #d5e2f2; font-size: .86rem; }
+    .principle svg { flex: 0 0 auto; color: var(--cyan); }
+
+    .skills-section { background: linear-gradient(180deg, transparent, rgba(14, 31, 51, .52), transparent); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .skill-card { padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); transition: transform .25s, border-color .25s; }
+    .skill-card:hover { transform: translateY(-5px); border-color: rgba(101,224,223,.42); }
+    .skill-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: rgba(85,166,255,.12); color: var(--cyan); margin-bottom: 17px; }
+    .skill-card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.65; }
+
+    .experience-card { display: grid; grid-template-columns: 230px 1fr; gap: 34px; padding: 31px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .experience-label { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .experience-card h3 { margin: 8px 0 6px; font-size: 1.25rem; }
+    .experience-card .role { color: #c5d5e8; font-weight: 650; font-size: .91rem; }
+    .experience-card p { color: var(--muted); margin: 0 0 14px; }
+    .experience-list { margin: 0; padding-left: 19px; color: #bdcce0; }
+    .experience-list li { padding: 4px 0; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 19px; }
+    .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(18, 37, 61, .88), rgba(11, 24, 41, .9)); transition: transform .25s, border-color .25s; }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(101,224,223,.38); }
+    .project-visual { height: 190px; display: grid; place-items: center; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 50%, rgba(75, 151, 222, .22), transparent 65%), #0b1a2c; border-bottom: 1px solid var(--line); }
+    .project-visual::before, .project-visual::after { content: ""; position: absolute; border: 1px solid rgba(124, 187, 244, .17); border-radius: 50%; width: 250px; height: 250px; }
+    .project-visual::after { width: 330px; height: 330px; }
+    .visual-window { position: relative; z-index: 1; width: 68%; max-width: 340px; border: 1px solid rgba(173, 206, 243, .28); border-radius: 12px; background: rgba(9, 21, 37, .94); box-shadow: 0 17px 45px rgba(0,0,0,.35); overflow: hidden; transform: rotate(-3deg); }
+    .window-bar { display: flex; gap: 5px; padding: 9px 11px; border-bottom: 1px solid var(--line); }
+    .window-bar i { width: 6px; height: 6px; display: block; background: #6a8aa9; border-radius: 50%; }
+    .window-body { padding: 13px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .window-body span { height: 8px; border-radius: 5px; background: rgba(100, 178, 240, .28); }
+    .window-body span:nth-child(2), .window-body span:nth-child(5) { background: rgba(101,224,223,.32); }
+    .window-body span:nth-child(3) { grid-column: span 2; width: 72%; }
+    .project-symbol { z-index: 1; width: 80px; height: 80px; border-radius: 23px; display: grid; place-items: center; color: #091726; font-size: 1.5rem; font-weight: 900; background: linear-gradient(135deg, var(--cyan), var(--blue)); box-shadow: 0 20px 48px rgba(77, 166, 234, .24); }
+    .project-card:nth-child(2) .project-symbol { background: linear-gradient(135deg, #bea9ff, #73a7ff); }
+    .project-card:nth-child(3) .project-symbol { background: linear-gradient(135deg, #72e6c0, #6bb9ff); }
+    .project-card:nth-child(4) .project-symbol { background: linear-gradient(135deg, #ffc77e, #fa91b6); }
+    .project-content { padding: 24px; }
+    .project-topline { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px; }
+    .project-type { color: var(--cyan); font-size: .72rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }
+    .status { border-radius: 999px; padding: 5px 9px; background: rgba(110,231,183,.09); color: #aaf2d5; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+    .status.neutral { color: #c5d2e5; background: rgba(166,181,202,.1); }
+    .project-content h3 { margin: 0 0 8px; font-size: 1.27rem; letter-spacing: -.025em; }
+    .project-content p { color: var(--muted); font-size: .88rem; margin: 0 0 17px; min-height: 72px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 19px; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; color: #a8d7ff; font-size: .85rem; font-weight: 800; }
+    .project-link:hover { color: var(--cyan); }
+    .notice { margin-top: 20px; padding: 15px 17px; border: 1px solid rgba(250, 199, 126, .2); border-radius: 14px; background: rgba(250,199,126,.055); color: #d5c5a9; font-size: .81rem; }
+    .notice strong { color: #ffdaa4; }
+    .evidence-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin: 54px 0 20px; }
+    .evidence-heading h3 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.8rem); letter-spacing: -.035em; }
+    .evidence-heading p { margin: 5px 0 0; color: var(--muted); font-size: .86rem; }
+    .evidence-repos { display: flex; flex-wrap: wrap; gap: 9px; }
+    .evidence-repos a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035); color: #bfe0ff; font-size: .76rem; font-weight: 750; }
+    .evidence-repos a:hover { border-color: rgba(101,224,223,.45); color: var(--cyan); }
+    .evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .evidence-card { overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 17px; background: rgba(12,26,44,.82); transition: transform .22s, border-color .22s; }
+    .evidence-card:hover { transform: translateY(-4px); border-color: rgba(101,224,223,.4); }
+    .evidence-card a { display: block; }
+    .evidence-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #071321; }
+    .evidence-card figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; color: #c8d8ea; font-size: .8rem; }
+    .evidence-card figcaption span:last-child { color: var(--cyan); white-space: nowrap; }
+    .evidence-footnote { margin: 14px 0 0; color: var(--subtle); font-size: .76rem; }
+
+    .drive-evidence { margin-top: 38px; padding: clamp(17px, 3vw, 26px); border: 1px solid rgba(101,224,223,.18); border-radius: 20px; background: linear-gradient(145deg, rgba(16,31,52,.88), rgba(8,19,34,.94)); box-shadow: 0 18px 46px rgba(0,0,0,.18); }
+    .drive-evidence-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+    .drive-evidence-head h3 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); letter-spacing: -.035em; }
+    .drive-evidence-head p { margin: 6px 0 0; max-width: 680px; color: var(--muted); font-size: .84rem; }
+    .drive-evidence-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border: 1px solid rgba(101,224,223,.28); border-radius: 12px; color: #bfe0ff; background: rgba(101,224,223,.06); font-size: .8rem; font-weight: 800; white-space: nowrap; }
+    .drive-evidence-link:hover { border-color: var(--cyan); color: var(--cyan); }
+    .drive-frame-wrap { overflow: hidden; border: 1px solid rgba(166,190,222,.17); border-radius: 15px; background: #fff; }
+    .drive-frame { display: block; width: 100%; height: min(72vh, 680px); min-height: 430px; border: 0; background: #fff; }
+    .drive-evidence-note { margin: 12px 2px 0; color: var(--subtle); font-size: .74rem; line-height: 1.6; }
+    @media (max-width:700px) { .drive-evidence { margin-top: 28px; padding: 15px; } .drive-evidence-head { align-items: start; } .drive-evidence-link { width: 100%; } .drive-frame { height: 560px; min-height: 400px; } }
+
+    .learning-box { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .learning-item { padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: rgba(16,31,51,.58); }
+    .learning-item h3 { margin: 0 0 7px; font-size: 1rem; }
+    .learning-item p { color: var(--muted); margin: 0; font-size: .87rem; }
+
+    .contact-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 34px; padding: clamp(28px, 5vw, 54px); border: 1px solid rgba(133, 189, 242, .25); border-radius: 28px; background: radial-gradient(circle at 80% 20%, rgba(101,224,223,.13), transparent 35%), linear-gradient(135deg, rgba(22,48,77,.96), rgba(11,27,47,.96)); box-shadow: var(--shadow); }
+    .contact-panel h2 { margin: 9px 0 12px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.07; letter-spacing: -.05em; }
+    .contact-panel p { margin: 0; max-width: 650px; color: #b0c2d8; }
+    .contact-actions { display: flex; flex-direction: column; gap: 11px; min-width: 185px; }
+    .contact-actions .button { width: 100%; }
+    footer { padding: 32px 0; border-top: 1px solid var(--line); color: #8295ad; font-size: .8rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; }
+      .hero-grid { gap: 25px; }
+      .hero-art { min-height: 390px; }
+      .about-grid { gap: 32px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .nav-links { position: absolute; top: 67px; left: 16px; right: 16px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px; border: 1px solid var(--line); border-radius: 17px; background: rgba(10, 24, 42, .98); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 13px; border-radius: 10px; }
+      .nav-links a:hover { background: rgba(255,255,255,.05); }
+      .hero { min-height: auto; padding: 125px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero h1 { font-size: clamp(3rem, 14vw, 4.4rem); }
+      .hero-art { min-height: 370px; margin-top: 6px; }
+      .orbit { width: 340px; }
+      .orbit.orbit-two { width: 275px; }
+      .float-chip.one { right: 2%; }
+      .float-chip.two { left: 1%; }
+      .trust-inner { padding: 20px 0; align-items: flex-start; flex-direction: column; }
+      .trust-items { gap: 13px 20px; }
+      .section { padding: 74px 0; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-highlight { order: 2; }
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .skill-card { padding: 17px; }
+      .experience-card { grid-template-columns: 1fr; gap: 13px; padding: 23px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .evidence-card figcaption { padding: 10px; font-size: .74rem; }
+      .project-content p { min-height: 0; }
+      .learning-box { grid-template-columns: 1fr; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .contact-actions { flex-direction: row; flex-wrap: wrap; }
+      .contact-actions .button { width: auto; flex: 1; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 390px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .evidence-grid { grid-template-columns: 1fr; }
+      .evidence-repos { width: 100%; }
+      .evidence-repos a { flex: 1; justify-content: center; }
+      .hero-actions .button { width: 100%; }
+      .hero-meta { gap: 12px; }
+      .contact-actions { flex-direction: column; }
+      .contact-actions .button { width: 100%; }
+    }
+
+
+    /* ── Modern photographic cover ───────────────────────────────────── */
+    :root {
+      --bg: #070b16;
+      --bg-soft: #0b1424;
+      --panel: rgba(14, 27, 47, .82);
+      --panel-solid: #101e33;
+      --line: rgba(162, 190, 226, .14);
+      --blue: #70aaff;
+      --cyan: #75eadf;
+      --violet: #a99aff;
+      --radius: 24px;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 76% 8%, rgba(54, 118, 206, .19), transparent 32%),
+        radial-gradient(ellipse at 3% 48%, rgba(92, 93, 190, .11), transparent 28%),
+        linear-gradient(180deg, #070b16 0%, #091323 58%, #070b16 100%);
+    }
+    .site-header { border-bottom-color: rgba(160,190,230,.08); }
+    .site-header.scrolled { background: rgba(6, 11, 22, .88); }
+    .brand-mark { border-radius: 13px; box-shadow: 0 10px 30px rgba(78, 177, 236, .25); }
+    .hero {
+      min-height: 820px;
+      padding: 142px 0 86px;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: .25;
+      background-image: linear-gradient(rgba(145,180,225,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(145,180,225,.055) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+    .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr); gap: clamp(30px, 5vw, 70px); }
+    .availability { border-color: rgba(117,234,223,.24); background: rgba(117,234,223,.075); color: #d2fff8; padding: 8px 13px; }
+    .availability::before { display: none; }
+    .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: #75eadf; box-shadow: 0 0 0 5px rgba(117,234,223,.12); }
+    .hero-kicker { margin: 24px 0 0; font-size: .72rem; letter-spacing: .16em; }
+    .hero-kicker i { color: #6a8fb9; font-style: normal; padding: 0 3px; }
+    .hero h1 { max-width: 730px; margin: 18px 0 13px; font-size: clamp(3.3rem, 6.2vw, 5.75rem); line-height: .98; letter-spacing: -.078em; }
+    .hero-lead { margin: 0 0 12px; color: #e5f1ff; font-size: clamp(1.16rem, 2.1vw, 1.48rem); font-weight: 720; letter-spacing: -.035em; }
+    .hero-copy { max-width: 590px; margin: 0; color: #a9bbd2; font-size: 1.03rem; line-height: 1.82; }
+    .hero-actions { margin-top: 28px; }
+    .button { min-height: 46px; }
+    .hero-meta { gap: 12px 22px; color: #92a7c1; }
+    .hero-art { min-height: 570px; display: flex; align-items: center; justify-content: center; }
+    .cover-stage { width: min(100%, 530px); height: 570px; position: relative; isolation: isolate; }
+    .cover-glow { position: absolute; inset: 11% 2% 8% 8%; border-radius: 42px; background: linear-gradient(145deg, rgba(67,139,219,.19), rgba(121,99,200,.12) 52%, rgba(85,215,210,.10)); filter: blur(1px); transform: rotate(5deg); }
+    .cover-gridline { position: absolute; inset: 1% 4% 6% 12%; border: 1px solid rgba(146,187,237,.17); border-radius: 34px; transform: rotate(5deg); }
+    .cover-gridline::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(146,187,237,.08); border-radius: 25px; }
+    .cover-index { position: absolute; top: 0; right: 5%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: #8ca4c0; font-size: .67rem; letter-spacing: .16em; font-weight: 800; }
+    .cover-index strong { color: #d7e7fc; font-size: .9rem; letter-spacing: .08em; }
+    .cover-photo { position: absolute; margin: 0; overflow: hidden; border: 1px solid rgba(190,216,246,.35); background: #12243c; box-shadow: 0 30px 75px rgba(0,0,0,.44); }
+    .cover-photo img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+    .cover-photo-main { z-index: 2; top: 5.5%; right: 5%; width: 62%; height: 78%; border-radius: 31px; transform: rotate(4deg); }
+    .cover-photo-secondary { z-index: 3; left: 2%; bottom: 6%; width: 48%; height: 49%; border-radius: 25px; transform: rotate(-7deg); }
+    .cover-photo figcaption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 4px; padding: 28px 18px 17px; color: #f3f8ff; background: linear-gradient(transparent, rgba(3,10,20,.9)); text-shadow: 0 2px 10px rgba(0,0,0,.55); }
+    .cover-photo figcaption span { color: #8debe3; font-size: .61rem; font-weight: 850; letter-spacing: .16em; }
+    .cover-photo figcaption b { font-size: .98rem; letter-spacing: -.025em; }
+    .photo-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; background: radial-gradient(circle at 30% 20%, rgba(117,234,223,.22), transparent 35%), linear-gradient(145deg, #1b3557, #101a30 62%, #273b62); color: #ddecff; }
+    .photo-fallback b { font-size: 4.3rem; line-height: 1; letter-spacing: -.09em; }
+    .photo-fallback span { color: #8debe3; font-size: .58rem; font-weight: 800; letter-spacing: .2em; }
+    .cover-photo:not(.photo-missing) .photo-fallback { display: none; }
+    .cover-photo.photo-missing img { display: none; }
+    .cover-stamp { z-index: 4; position: absolute; right: 0; bottom: 3%; display: flex; flex-direction: column; gap: 4px; padding: 13px 16px; border: 1px solid rgba(146,187,237,.23); border-radius: 15px; background: rgba(9,21,38,.92); box-shadow: 0 18px 44px rgba(0,0,0,.3); backdrop-filter: blur(14px); }
+    .cover-stamp span { color: #8ba4c0; font-size: .58rem; font-weight: 800; letter-spacing: .16em; }
+    .cover-stamp b { color: #e2f2ff; font-size: .72rem; letter-spacing: .05em; }
+    .cover-side-label { position: absolute; left: -2%; top: 25%; color: rgba(151,187,226,.57); font-size: .58rem; font-weight: 800; letter-spacing: .26em; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .trust-strip { border-color: rgba(160,190,230,.12); background: rgba(10,22,39,.7); backdrop-filter: blur(12px); }
+    .trust-inner { min-height: 85px; }
+    .section { padding: 96px 0; }
+    .section-head h2, .about-copy h2 { letter-spacing: -.055em; }
+    .skill-card, .learning-item, .experience-card { background: linear-gradient(145deg, rgba(17,34,58,.84), rgba(10,22,39,.8)); border-color: rgba(162,190,226,.13); }
+    .skill-card { border-radius: 21px; }
+    .experience-card { border-radius: 23px; }
+    .project-card { border-radius: 23px; border-color: rgba(162,190,226,.14); background: linear-gradient(145deg, rgba(17,34,58,.95), rgba(8,19,34,.96)); }
+    .project-visual { height: 205px; }
+    .evidence-heading { margin-top: 66px; }
+    .evidence-heading h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.05em; }
+    .evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .evidence-card { border-radius: 19px; border-color: rgba(162,190,226,.15); background: linear-gradient(145deg, rgba(16,31,52,.93), rgba(8,19,34,.95)); }
+    .evidence-card img { aspect-ratio: 4 / 3; object-fit: contain; padding: 8px; transition: transform .35s ease; }
+    .evidence-card:hover img { transform: scale(1.025); }
+    .evidence-card figcaption { padding: 13px 15px; }
+    .evidence-footnote { margin-top: 18px; }
+    .contact-panel { border-radius: 30px; }
+    .evidence-modal { width: min(1100px, calc(100% - 28px)); max-width: none; max-height: 92vh; padding: 16px; border: 1px solid rgba(172,205,243,.24); border-radius: 20px; background: #081321; color: #edf5ff; box-shadow: 0 35px 100px rgba(0,0,0,.65); }
+    .evidence-modal::backdrop { background: rgba(2,7,15,.86); backdrop-filter: blur(9px); }
+    .evidence-modal img { display: block; max-width: 100%; max-height: calc(92vh - 85px); object-fit: contain; margin: 0 auto; border-radius: 10px; }
+    .evidence-modal p { margin: 10px 54px 0 2px; color: #b9cce3; font-size: .82rem; }
+    .modal-close { position: absolute; top: 9px; right: 9px; width: 38px; height: 38px; border: 1px solid rgba(172,205,243,.2); border-radius: 12px; background: rgba(20,40,65,.9); color: white; font-size: 1.35rem; cursor: pointer; }
+    @media (max-width: 900px) {
+      .hero { min-height: auto; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); gap: 22px; }
+      .cover-stage { transform: scale(.95); transform-origin: center; }
+    }
+    @media (max-width: 700px) {
+      .hero { padding: 116px 0 62px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      .hero-art { min-height: 490px; margin-top: 8px; }
+      .cover-stage { width: min(100%, 480px); height: 490px; transform: none; }
+      .cover-photo-main { width: 64%; height: 76%; right: 5%; }
+      .cover-photo-secondary { width: 50%; height: 48%; left: 1%; bottom: 5%; }
+      .cover-side-label { left: 0; }
+      .cover-stamp { right: 0; bottom: 1%; }
+      .section { padding: 76px 0; }
+      .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .hero-art { min-height: 420px; }
+      .cover-stage { height: 420px; }
+      .cover-photo-main { border-radius: 24px; }
+      .cover-photo-secondary { border-radius: 20px; }
+      .cover-stamp { padding: 10px 11px; }
+      .cover-stamp b { font-size: .63rem; }
+      .evidence-grid { grid-template-columns: 1fr; }
+    }
+
+
+
+    /* ── Cybersecurity CLI portfolio ─────────────────────────────────── */
+    :root {
+      --terminal-green: #72f3b2;
+      --terminal-cyan: #79e7f2;
+      --terminal-red: #ff6b7a;
+      --terminal-amber: #f5c56b;
+      --terminal-bg: #050a10;
+    }
+    .terminal-section {
+      padding-top: 82px;
+      padding-bottom: 96px;
+      background:
+        radial-gradient(ellipse at 14% 22%, rgba(25, 191, 125, .075), transparent 35%),
+        radial-gradient(ellipse at 90% 70%, rgba(68, 145, 230, .09), transparent 34%),
+        linear-gradient(180deg, rgba(4, 10, 17, .92), rgba(7, 17, 29, .78));
+      border-block: 1px solid rgba(114,243,178,.09);
+    }
+    .terminal-section .section-head { max-width: 820px; }
+    .terminal-section .section-head p { max-width: 730px; }
+    .terminal-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(245px, .65fr); gap: 18px; align-items: stretch; }
+    .terminal-window {
+      overflow: hidden;
+      border: 1px solid rgba(114,243,178,.22);
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(5,13,20,.98), rgba(7,17,27,.98));
+      box-shadow: 0 28px 90px rgba(0,0,0,.42), 0 0 45px rgba(49,206,143,.055), inset 0 1px rgba(255,255,255,.035);
+    }
+    .terminal-titlebar { min-height: 49px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 17px; border-bottom: 1px solid rgba(143,180,194,.12); background: rgba(255,255,255,.025); }
+    .terminal-lights { display: flex; gap: 7px; }
+    .terminal-lights i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #ff6c72; }
+    .terminal-lights i:nth-child(2) { background: #eabf62; }
+    .terminal-lights i:nth-child(3) { background: #65d99c; }
+    .terminal-title { color: #8ca5b2; font: 700 .69rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .terminal-live { display: inline-flex; align-items: center; gap: 7px; color: #8fe9bd; font: 700 .65rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
+    .terminal-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--terminal-green); box-shadow: 0 0 10px var(--terminal-green); }
+    .terminal-screen { min-height: 325px; max-height: 440px; overflow: auto; padding: 22px 22px 13px; scrollbar-color: rgba(114,243,178,.28) transparent; scrollbar-width: thin; color: #c5d6dc; font:  .84rem/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .terminal-screen:focus { outline: 2px solid rgba(114,243,178,.25); outline-offset: -3px; }
+    .terminal-welcome { color: #9fb6c1; margin: 0 0 15px; white-space: pre-wrap; }
+    .terminal-welcome strong { color: var(--terminal-green); font-weight: 800; }
+    .terminal-line { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .terminal-command { margin: 11px 0 3px; color: #eff9f7; }
+    .terminal-command .prompt { color: var(--terminal-green); }
+    .terminal-output { color: #b2c6cc; margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .terminal-output .term-accent { color: var(--terminal-cyan); }
+    .terminal-output .term-good { color: var(--terminal-green); }
+    .terminal-output .term-warn { color: var(--terminal-amber); }
+    .terminal-output .term-muted { color: #78909c; }
+    .terminal-output a { color: #8bd8ff; text-decoration: underline; text-decoration-color: rgba(139,216,255,.35); text-underline-offset: 3px; }
+    .terminal-output a:hover { color: white; }
+    .terminal-form { display: flex; align-items: center; gap: 10px; padding: 13px 20px 18px; border-top: 1px solid rgba(143,180,194,.1); background: rgba(255,255,255,.015); }
+    .terminal-prompt { flex: 0 0 auto; color: var(--terminal-green); font: 800 .8rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .terminal-input { min-width: 0; flex: 1; border: 0; outline: 0; color: #effbf6; background: transparent; font: .86rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; caret-color: var(--terminal-green); }
+    .terminal-input::placeholder { color: #526975; }
+    .terminal-submit { flex: 0 0 auto; padding: 8px 12px; border: 1px solid rgba(114,243,178,.24); border-radius: 9px; color: #9ff3c5; background: rgba(114,243,178,.07); cursor: pointer; font: 800 .7rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; transition: background .2s, border-color .2s; }
+    .terminal-submit:hover { background: rgba(114,243,178,.15); border-color: rgba(114,243,178,.5); }
+    .terminal-hints { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 19px 17px; }
+    .terminal-hint { padding: 6px 10px; border: 1px solid rgba(127,170,188,.17); border-radius: 8px; color: #8faeb9; background: rgba(255,255,255,.025); cursor: pointer; font: 700 .67rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; transition: color .2s, border-color .2s, background .2s; }
+    .terminal-hint:hover { color: var(--terminal-green); border-color: rgba(114,243,178,.34); background: rgba(114,243,178,.055); }
+    .terminal-aside { display: flex; flex-direction: column; gap: 13px; }
+    .terminal-aside-card { padding: 20px; border: 1px solid rgba(143,180,194,.13); border-radius: 18px; background: linear-gradient(145deg, rgba(16,32,47,.78), rgba(8,19,32,.82)); }
+    .terminal-aside-card h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; color: #e5f2f5; font-size: .91rem; }
+    .terminal-aside-card h3::before { content: '>'; color: var(--terminal-green); font-family: ui-monospace, monospace; }
+    .command-list { display: grid; gap: 9px; }
+    .command-item { display: flex; justify-content: space-between; gap: 8px; color: #91aab4; font: .71rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .command-item code { color: #a4f0cb; background: none; font: inherit; }
+    .command-item span { color: #66808b; text-align: right; }
+    .terminal-aside-card p { color: #8fa4b1; font-size: .78rem; line-height: 1.7; margin: 0; }
+    .terminal-safe { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid rgba(245,197,107,.18); border-radius: 14px; background: rgba(245,197,107,.045); color: #bba982; font-size: .72rem; line-height: 1.65; }
+    .terminal-safe b { color: #f1d18e; }
+    .terminal-safe span { color: #f5c56b; font-size: 1rem; }
+    .terminal-cursor { display: inline-block; width: 7px; height: 15px; margin-left: 3px; vertical-align: -3px; background: var(--terminal-green); animation: terminalBlink 1s steps(2,start) infinite; }
+    @keyframes terminalBlink { to { visibility: hidden; } }
+    @media (max-width: 850px) { .terminal-layout { grid-template-columns: 1fr; } .terminal-aside { display: grid; grid-template-columns: 1fr 1fr; } .terminal-safe { grid-column: 1 / -1; } }
+    @media (max-width: 600px) { .terminal-section { padding-block: 70px; } .terminal-screen { min-height: 300px; max-height: 390px; padding: 17px 14px 10px; font-size: .75rem; } .terminal-form { padding: 12px 13px 15px; gap: 7px; } .terminal-prompt { font-size: .7rem; } .terminal-input { font-size: .76rem; } .terminal-submit { padding: 8px 9px; } .terminal-hints { padding-inline: 13px; } .terminal-aside { grid-template-columns: 1fr; } .terminal-safe { grid-column: auto; } }
+
+
+
+
+
+    /* ── Simulated discovery challenge and sanitized infrastructure plan ── */
+    .lab-intro { margin: 16px 0 0; padding: 15px 17px; border: 1px solid rgba(121,231,242,.16); border-radius: 13px; background: rgba(121,231,242,.035); color: #9eb8c2; font-size: .8rem; line-height: 1.65; }
+    .lab-intro strong { color: #a4f0cb; }
+    .lab-command-group { display: grid; gap: 9px; }
+    .lab-command-group .command-item { align-items: center; }
+    .lab-command-group code { color: #a4f0cb; font: inherit; }
+    .lab-progress { display: grid; gap: 8px; margin-top: 12px; }
+    .lab-progress-step { display: flex; align-items: center; gap: 9px; color: #68818d; font: .69rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .lab-progress-step::before { content: '○'; color: #607986; font-size: .9rem; }
+    .lab-progress-step.done { color: #a4f0cb; }
+    .lab-progress-step.done::before { content: '✓'; color: var(--terminal-green); }
+    .blueprint-section { padding-top: 62px; }
+    .blueprint-section[hidden] { display: none !important; }
+    .blueprint-reward { overflow: hidden; border: 1px solid rgba(114,243,178,.22); border-radius: 22px; background: linear-gradient(150deg, rgba(7,20,29,.98), rgba(10,25,40,.98)); box-shadow: 0 25px 70px rgba(0,0,0,.28); }
+    .blueprint-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 23px 25px; border-bottom: 1px solid rgba(114,243,178,.13); }
+    .blueprint-head h2 { margin: 5px 0 6px; font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.04em; }
+    .blueprint-head p { max-width: 680px; margin: 0; color: #91a9b8; font-size: .85rem; }
+    .blueprint-stamp { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(114,243,178,.24); border-radius: 9px; background: rgba(114,243,178,.07); color: #9ef0c1; font: 800 .64rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
+    .blueprint-canvas { margin: 19px; padding: 15px; overflow: hidden; border: 1px solid rgba(121,231,242,.18); border-radius: 14px; background-color: #07131d; background-image: linear-gradient(rgba(121,231,242,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(121,231,242,.055) 1px, transparent 1px); background-size: 24px 24px; }
+    .blueprint-canvas svg { display: block; width: 100%; height: auto; min-height: 240px; }
+    .blueprint-canvas .wire { fill: none; stroke: #65d8cf; stroke-width: 2.2; stroke-dasharray: 7 6; opacity: .86; }
+    .blueprint-canvas .wire-muted { fill: none; stroke: #6b8ea3; stroke-width: 1.7; stroke-dasharray: 4 6; opacity: .72; }
+    .blueprint-canvas .node { fill: rgba(14,39,54,.96); stroke: #53cfc1; stroke-width: 1.5; }
+    .blueprint-canvas .node-sec { fill: rgba(37,34,57,.96); stroke: #a78bfa; stroke-width: 1.5; }
+    .blueprint-canvas .node-label { fill: #e3f7f5; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; }
+    .blueprint-canvas .node-sub { fill: #8eb5bf; font: 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; }
+    .blueprint-canvas .plan-label { fill: #65e0df; font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 1.5px; }
+    .blueprint-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 0 23px 20px; color: #7995a3; font: .68rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .blueprint-note { margin: 0 23px 23px; padding: 14px 16px; border-left: 3px solid var(--terminal-amber); border-radius: 0 10px 10px 0; background: rgba(245,197,107,.055); color: #b9ad91; font-size: .77rem; line-height: 1.65; }
+    .blueprint-note strong { color: #f1d18e; }
+    @media (max-width: 600px) { .blueprint-head { display: block; padding: 19px; } .blueprint-stamp { display: inline-block; margin-top: 13px; } .blueprint-canvas { margin: 12px; padding: 7px; overflow-x: auto; } .blueprint-canvas svg { min-width: 620px; } .blueprint-caption { padding-inline: 15px; } .blueprint-note { margin-inline: 15px; } }
+
+    /* ── Career and project timeline ─────────────────────────────────── */
+    .career-timeline { position: relative; display: grid; gap: 16px; margin: 0; padding: 4px 0 4px 34px; list-style: none; }
+    .career-timeline::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 10px; width: 2px; background: linear-gradient(180deg, var(--terminal-green), rgba(121,231,242,.55), rgba(169,154,255,.15)); box-shadow: 0 0 14px rgba(114,243,178,.22); }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ""; position: absolute; left: -31px; top: 23px; width: 12px; height: 12px; border: 2px solid var(--terminal-green); border-radius: 50%; background: #08131f; box-shadow: 0 0 0 5px rgba(114,243,178,.08), 0 0 18px rgba(114,243,178,.3); }
+    .timeline-card { display: grid; grid-template-columns: 185px minmax(0,1fr); gap: 22px; padding: 22px 24px; border: 1px solid rgba(114,243,178,.15); border-radius: 18px; background: linear-gradient(145deg, rgba(13,31,45,.92), rgba(8,19,33,.92)); box-shadow: 0 16px 44px rgba(0,0,0,.16); }
+    .timeline-date { display: inline-flex; align-self: start; justify-content: center; padding: 8px 10px; border: 1px solid rgba(114,243,178,.21); border-radius: 9px; background: rgba(114,243,178,.055); color: #9df3c3; font: 800 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; }
+    .timeline-content .timeline-kind { color: var(--terminal-cyan); font: 800 .65rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .timeline-content h3 { margin: 5px 0 6px; color: #e9f3ff; font-size: 1.08rem; letter-spacing: -.025em; }
+    .timeline-content p { margin: 0; color: #9fb3c4; font-size: .86rem; line-height: 1.7; }
+    .timeline-content a { display: inline-flex; margin-top: 10px; color: #8fd8ff; font-size: .78rem; font-weight: 800; }
+    .timeline-content a:hover { color: var(--terminal-green); }
+    .timeline-undated { margin: 20px 0 0 34px; padding: 16px 19px; border: 1px dashed rgba(245,197,107,.27); border-radius: 15px; background: rgba(245,197,107,.035); color: #b9ad91; font-size: .81rem; }
+    .timeline-undated strong { color: #f2d18e; }
+    .evidence-card.image-unavailable a { display: grid; aspect-ratio: 4 / 3; place-items: center; background: radial-gradient(circle at 30% 20%, rgba(114,243,178,.1), transparent 45%), #071321; }
+    .evidence-card.image-unavailable img { display: none; }
+    .evidence-card.image-unavailable a::before { content: "EVIDENCIA VISUAL · IMAGEN NO DISPONIBLE"; max-width: 220px; padding: 18px; color: #849eaa; font: 700 .7rem/1.7 ui-monospace, monospace; letter-spacing: .08em; text-align: center; }
+    @media (max-width: 700px) { .career-timeline { padding-left: 28px; } .career-timeline::before { left: 8px; } .timeline-item::before { left: -25px; } .timeline-card { grid-template-columns: 1fr; gap: 11px; padding: 18px; } .timeline-date { justify-self: start; } .timeline-undated { margin-left: 28px; } }
+
+
+
+    /* ── Hack The Box achievements ───────────────────────────────────── */
+    .htb-section { background: radial-gradient(ellipse at 82% 10%, rgba(159,232,78,.075), transparent 36%), linear-gradient(180deg, rgba(7,18,27,.92), rgba(6,14,23,.9)); border-block: 1px solid rgba(159,232,78,.10); }
+    .htb-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .htb-card { position: relative; overflow: hidden; padding: 24px; border: 1px solid rgba(159,232,78,.18); border-radius: 20px; background: linear-gradient(145deg, rgba(18,34,39,.95), rgba(8,20,28,.96)); box-shadow: 0 18px 45px rgba(0,0,0,.2); }
+    .htb-card::after { content: ''; position: absolute; width: 150px; height: 150px; right: -52px; top: -65px; border: 1px solid rgba(159,232,78,.12); border-radius: 50%; box-shadow: 0 0 0 18px rgba(159,232,78,.025), 0 0 0 38px rgba(159,232,78,.018); pointer-events: none; }
+    .htb-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
+    .htb-mark { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(159,232,78,.28); border-radius: 13px; background: rgba(159,232,78,.08); color: #b8f36f; font: 900 .77rem ui-monospace,monospace; letter-spacing: -.06em; }
+    .htb-type { color: #a5bd9a; font: 800 .64rem ui-monospace,monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .htb-card h3 { position: relative; z-index: 1; margin: 18px 0 8px; color: #ecf7e8; font-size: 1.16rem; letter-spacing: -.03em; }
+    .htb-card p { position: relative; z-index: 1; min-height: 48px; margin: 0 0 18px; color: #9fb1a7; font-size: .84rem; line-height: 1.65; }
+    .htb-card .htb-link { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(159,232,78,.25); border-radius: 10px; background: rgba(159,232,78,.07); color: #c7f58d; font-size: .78rem; font-weight: 850; transition: background .2s,border-color .2s; }
+    .htb-card .htb-link:hover { background: rgba(159,232,78,.14); border-color: rgba(159,232,78,.48); }
+    .htb-profile { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; padding: 23px 25px; border: 1px solid rgba(137,189,226,.18); border-radius: 18px; background: linear-gradient(110deg, rgba(17,37,58,.85), rgba(10,24,39,.88)); }
+    .htb-profile strong { display: block; color: #e6f2ff; font-size: 1rem; }
+    .htb-profile p { margin: 5px 0 0; color: #9bb0c4; font-size: .82rem; }
+    .htb-profile a { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid rgba(137,189,226,.23); border-radius: 10px; color: #bce2ff; font-size: .78rem; font-weight: 800; white-space: nowrap; }
+    .htb-proof { margin-top: 25px; }
+    .htb-proof h3 { margin: 0 0 7px; color: #e7f2fa; font-size: 1rem; }
+    .htb-proof p { margin: 0 0 13px; color: #91a7b6; font-size: .79rem; }
+    .htb-proof-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+    .htb-proof-link { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 13px; border: 1px solid rgba(137,189,226,.14); border-radius: 14px; background: rgba(255,255,255,.025); color: #bdd0df; transition: border-color .2s, transform .2s; }
+    .htb-proof-link:hover { border-color: rgba(159,232,78,.35); transform: translateY(-2px); }
+    .htb-proof-number { display: grid; flex: 0 0 35px; place-items: center; height: 35px; border-radius: 10px; background: rgba(159,232,78,.08); color: #c1ef85; font: 800 .7rem ui-monospace,monospace; }
+    .htb-proof-link b { display: block; font-size: .76rem; }
+    .htb-proof-link small { display: block; margin-top: 3px; color: #778e9b; font-size: .66rem; }
+    .htb-disclaimer { margin-top: 17px; padding: 13px 15px; border-left: 3px solid rgba(159,232,78,.55); border-radius: 0 10px 10px 0; background: rgba(159,232,78,.045); color: #9fb49a; font-size: .76rem; line-height: 1.6; }
+    @media (max-width:700px) { .htb-grid { grid-template-columns: 1fr; } .htb-profile { grid-template-columns: 1fr; } .htb-profile a { justify-self: start; } .htb-proof-links { grid-template-columns: 1fr; } .htb-card p { min-height: 0; } }
+
+  
+    /* ── Carrusel de evidencias ───────────────────────────────────────── */
+    .evidence-carousel { --fl: 0px; --fr: 56px; position: relative; }
+    .evidence-carousel[data-at-start="false"] { --fl: 40px; }
+    .evidence-carousel[data-at-end="true"] { --fr: 0px; }
+    .evidence-track {
+      position: relative; display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden;
+      padding: 8px 0 6px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; outline: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+    }
+    .evidence-track::-webkit-scrollbar { display: none; }
+    .evidence-track:focus-visible { outline: 2px solid rgba(101,224,223,.55); outline-offset: 4px; border-radius: 18px; }
+    .evidence-track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+    .evidence-track.is-dragging a { pointer-events: none; }
+    .evidence-track .evidence-card { flex: 0 0 calc((100% - 32px) / 2.3); scroll-snap-align: start; }
+    .evidence-track .evidence-card a { cursor: zoom-in; -webkit-user-drag: none; }
+    .evidence-track img { -webkit-user-drag: none; user-select: none; }
+    .evidence-controls { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+    .evidence-count { min-width: 76px; color: var(--cyan); font: 700 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
+    .evidence-progress { position: relative; flex: 1; height: 4px; overflow: hidden; border-radius: 99px; background: rgba(166,190,222,.16); }
+    .evidence-progress span { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--blue)); transition: left .12s linear, width .12s linear; }
+    .evidence-buttons { display: flex; gap: 8px; }
+    .evidence-btn { width: 40px; height: 40px; display: grid; place-items: center; padding: 0 0 3px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.04); color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s, background .2s, opacity .2s; }
+    .evidence-btn:hover:not(:disabled) { border-color: rgba(101,224,223,.5); color: var(--cyan); background: rgba(101,224,223,.08); }
+    .evidence-btn:disabled { opacity: .35; cursor: default; }
+    .evidence-btn:focus-visible, .modal-nav:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .evidence-hint { display: none; color: var(--subtle); font-size: .74rem; white-space: nowrap; }
+    @media (max-width: 1000px) {
+      .evidence-track .evidence-card { flex-basis: calc((100% - 16px) / 1.6); }
+    }
+    @media (max-width: 700px) {
+      .evidence-carousel { --fr: 28px; }
+      .evidence-track { gap: 12px; }
+      .evidence-track .evidence-card { flex-basis: 84%; }
+      .evidence-buttons { display: none; }
+      .evidence-hint { display: inline; }
+    }
+
+    /* Visor ampliado con navegación */
+    .evidence-modal img { touch-action: pan-y pinch-zoom; -webkit-user-drag: none; user-select: none; }
+    .modal-nav { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -30px; display: grid; place-items: center; padding: 0 0 3px; border: 1px solid rgba(172,205,243,.25); border-radius: 14px; background: rgba(8,19,33,.78); backdrop-filter: blur(6px); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s; }
+    .modal-nav:hover { border-color: rgba(101,224,223,.6); color: var(--cyan); }
+    .modal-prev { left: 24px; }
+    .modal-next { right: 24px; }
+    .modal-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+    .modal-meta p { margin: 0; }
+    .modal-count { color: var(--cyan); font: 700 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 700px) {
+      .modal-nav { width: 38px; height: 38px; font-size: 1.4rem; }
+      .modal-prev { left: 18px; }
+      .modal-next { right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark">JC</span><span>Juan Carlos<span class="gradient-text">.</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#terminal">Terminal CLI</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#timeline">Línea de tiempo</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#evidencias">Evidencias</a>
+        <a href="#certificaciones">Logros HTB</a>
+        <a href="#formacion">Prácticas</a>
+      </nav>
+      <a class="nav-cta" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy-wrap">
+          <div class="availability"><span class="availability-dot"></span> CYBERSECURITY & IT PORTFOLIO · 2026</div>
+          <p class="eyebrow hero-kicker">CIBERSEGURIDAD <i>·</i> REDES <i>·</i> INFRAESTRUCTURA TI</p>
+          <h1>Juan Carlos <span class="gradient-text">Rojas Bacilio</span></h1>
+          <p class="hero-lead">Redes, infraestructura TI y herramientas de análisis técnico.</p>
+          <p class="hero-copy">Integro experiencia práctica en CCTV y cableado estructurado con proyectos de software, análisis técnico y laboratorios de redes. Explora mis competencias y trabajos mediante una terminal interactiva.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#terminal">Iniciar recorrido CLI <span aria-hidden="true">⌁</span></a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/juan-carlos-rojas-bacilio-163697197/" target="_blank" rel="noopener noreferrer">Mi LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg> La Libertad, Perú</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM4 8l8 6 8-6"/></svg> Disponible para contacto profesional</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Portada fotográfica del perfil profesional">
+          <div class="cover-stage">
+            <div class="cover-glow"></div>
+            <div class="cover-gridline"></div>
+            <div class="cover-index"><span>PORTAFOLIO</span><strong>JC / 26</strong></div>
+            <figure class="cover-photo cover-photo-main">
+              <div class="photo-fallback"><b>JC</b><span>PERFIL PROFESIONAL</span></div>
+              <img src="https://cdn.phototourl.com/member/2026-12-02-2f6f2374-f06d-4eb2-a222-3f7964c05c2d.png" alt="Fotografía principal del perfil de Juan Carlos Rojas Bacilio" loading="eager" decoding="async" onerror="this.closest('.cover-photo').classList.add('photo-missing')">
+              <figcaption><span>01 / PERFIL</span><b>Juan Carlos Rojas</b></figcaption>
+            </figure>
+            <figure class="cover-photo cover-photo-secondary">
+              <div class="photo-fallback"><b>JC</b><span>GALERÍA</span></div>
+              <img src="https://cdn.phototourl.com/member/2026-12-02-af993ca0-8d5b-4ef1-a454-e20430d6dd88.png" alt="Segunda fotografía del perfil profesional" loading="eager" decoding="async" onerror="this.closest('.cover-photo').classList.add('photo-missing')">
+              <figcaption><span>02 / PRESENTACIÓN</span><b>Perfil técnico</b></figcaption>
+            </figure>
+            <div class="cover-stamp"><span>ÁREAS DE TRABAJO</span><b>REDES · CCTV · SOFTWARE</b></div>
+            <div class="cover-side-label">TECNOLOGÍA APLICADA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <strong>Áreas de trabajo</strong>
+        <div class="trust-items"><span><i>✦</i> Redes y conectividad</span><span><i>✦</i> Cableado estructurado</span><span><i>✦</i> Videovigilancia</span><span><i>✦</i> Desarrollo técnico</span></div>
+      </div>
+    </div>
+
+    <section class="section terminal-section" id="terminal" aria-labelledby="terminal-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Interactive profile · CLI</span>
+          <h2 id="terminal-heading">Explora mi perfil desde la <span class="gradient-text">terminal.</span></h2>
+          <p>Explora mi perfil y completa un reto de ciberseguridad simulado: reconoce un host ficticio, enumera servicios y descubre un esquema de infraestructura de demostración desde la CLI.</p>
+        </div>
+        <div class="terminal-layout reveal">
+          <div class="terminal-window" aria-label="Terminal interactiva del portafolio">
+            <div class="terminal-titlebar">
+              <div class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="terminal-title">jcrb-portfolio / isolated lab simulator</span>
+              <span class="terminal-live">SESSION ACTIVE</span>
+            </div>
+            <div class="terminal-screen" id="terminalOutput" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0">
+              <div class="terminal-welcome"><strong>JCRB :: CYBERSECURITY &amp; IT PORTFOLIO</strong>
+<span class="term-muted">┌────────────────────────────────────────────────────────────┐</span>
+<span class="term-muted">│</span>  Bienvenido. Explora el perfil profesional de Juan Carlos. <span class="term-muted">│</span>
+<span class="term-muted">└────────────────────────────────────────────────────────────┘</span>
+Escribe <strong>help</strong> para consultar los comandos disponibles.
+<span class="term-good">[LAB]</span> Reto disponible: usa <strong>mission</strong> para comenzar.</div>
+            </div>
+            <form class="terminal-form" id="terminalForm" autocomplete="off">
+              <label class="terminal-prompt" for="terminalInput">visitor@jcrb:~$</label>
+              <input class="terminal-input" id="terminalInput" name="command" type="text" placeholder="escribe help y presiona Enter..." spellcheck="false" autocapitalize="off" aria-label="Escribe un comando de portafolio">
+              <button class="terminal-submit" type="submit">EXECUTE ↵</button>
+            </form>
+            <div class="terminal-hints" aria-label="Comandos rápidos">
+              <button class="terminal-hint" type="button" data-command="mission">mission</button>
+              <button class="terminal-hint" type="button" data-command="scan 192.0.2.10">scan</button>
+              <button class="terminal-hint" type="button" data-command="enum smb">enum smb</button>
+              <button class="terminal-hint" type="button" data-command="status">status</button>
+              <button class="terminal-hint" type="button" data-command="help">help</button>
+              <button class="terminal-hint" type="button" data-command="whoami">whoami</button>
+              <button class="terminal-hint" type="button" data-command="skills">skills</button>
+              <button class="terminal-hint" type="button" data-command="projects">projects</button>
+              <button class="terminal-hint" type="button" data-command="timeline">timeline</button>
+              <button class="terminal-hint" type="button" data-command="evidence">evidence</button>
+              <button class="terminal-hint" type="button" data-command="contact">contact</button>
+            </div>
+          </div>
+          <aside class="terminal-aside" aria-label="Ayuda de comandos de terminal">
+            <div class="terminal-aside-card">
+              <h3>Comandos disponibles</h3>
+              <div class="command-list">
+                <div class="command-item"><code>whoami</code><span>Perfil profesional</span></div>
+                <div class="command-item"><code>skills</code><span>Competencias técnicas</span></div>
+                <div class="command-item"><code>experience</code><span>Experiencia laboral</span></div>
+                <div class="command-item"><code>projects</code><span>Proyectos desarrollados</span></div>
+                <div class="command-item"><code>timeline</code><span>Trayectoria y formación</span></div>
+                <div class="command-item"><code>evidence</code><span>Capturas y repositorios</span></div>
+                <div class="command-item"><code>contact</code><span>Canales profesionales</span></div>
+                <div class="command-item"><code>clear</code><span>Limpiar terminal</span></div>
+              </div>
+            </div>
+            <div class="terminal-aside-card">
+              <h3>Reto: descubrir los planos</h3>
+              <div class="lab-command-group">
+                <div class="command-item"><code>mission</code><span>Instrucciones</span></div>
+                <div class="command-item"><code>scan 192.0.2.10</code><span>Reconocimiento</span></div>
+                <div class="command-item"><code>enum smb</code><span>Enumerar recurso</span></div>
+                <div class="command-item"><code>connect public_docs</code><span>Acceso de prueba</span></div>
+                <div class="command-item"><code>cat network-inventory.txt</code><span>Leer pista</span></div>
+                <div class="command-item"><code>find planos</code><span>Localizar archivo</span></div>
+                <div class="command-item"><code>download planos-red-demo.pdf</code><span>Desbloquear plano</span></div>
+              </div>
+              <div class="lab-progress" aria-label="Progreso del reto">
+                <span class="lab-progress-step" id="labStepScan">Reconocimiento</span>
+                <span class="lab-progress-step" id="labStepEnum">Enumeración</span>
+                <span class="lab-progress-step" id="labStepShare">Recurso compartido</span>
+                <span class="lab-progress-step" id="labStepPlan">Plano descubierto</span>
+              </div>
+            </div>
+            <div class="terminal-safe"><span aria-hidden="true">⚠</span><div><b>Laboratorio aislado y ficticio.</b> Los comandos simulan resultados dentro de esta página. No se envían paquetes, no se conecta a la IP de ejemplo ni se ejecutan escaneos o ataques reales.</div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint-section" id="planos-demo" aria-labelledby="blueprint-title" hidden>
+      <div class="container">
+        <article class="blueprint-reward">
+          <div class="blueprint-head">
+            <div>
+              <span class="eyebrow">Acceso recuperado · archivo de laboratorio</span>
+              <h2 id="blueprint-title">Plano de infraestructura <span class="gradient-text">descubierto.</span></h2>
+              <p>Has completado la secuencia de reconocimiento y encontrado el archivo de demostración. Esta vista presenta una topología conceptual de comunicaciones y subsistemas de seguridad.</p>
+            </div>
+            <span class="blueprint-stamp">DEMO / SANITIZED</span>
+          </div>
+          <div class="blueprint-canvas">
+            <svg viewBox="0 0 900 430" role="img" aria-labelledby="planSvgTitle planSvgDesc">
+              <title id="planSvgTitle">Esquema conceptual de comunicaciones y seguridad</title>
+              <desc id="planSvgDesc">Diagrama genérico de proveedor de internet, router con firewall, switch central y subsistemas de administración, Wi-Fi, videovigilancia y panel de alarma aislado. No representa un edificio real.</desc>
+              <text x="24" y="28" class="plan-label">NETWORK &amp; SECURITY / CONCEPTUAL LAYOUT</text>
+              <path class="wire" d="M450 91 V132 M450 188 V225 M450 225 H130 V267 M450 225 H340 V267 M450 225 H560 V267 M450 225 H770 V267"/>
+              <path class="wire-muted" d="M560 324 V364 H770 V324"/>
+              <rect class="node" x="350" y="43" width="200" height="48" rx="8"/>
+              <text class="node-label" x="450" y="64">INTERNET / ISP</text><text class="node-sub" x="450" y="81">WAN · proveedor</text>
+              <rect class="node" x="350" y="132" width="200" height="56" rx="8"/>
+              <text class="node-label" x="450" y="155">ROUTER + FIREWALL</text><text class="node-sub" x="450" y="173">gateway · políticas</text>
+              <rect class="node" x="350" y="225" width="200" height="56" rx="8"/>
+              <text class="node-label" x="450" y="248">CORE SWITCH</text><text class="node-sub" x="450" y="266">distribución lógica</text>
+              <rect class="node" x="36" y="267" width="188" height="57" rx="8"/>
+              <text class="node-label" x="130" y="291">ADMINISTRACIÓN</text><text class="node-sub" x="130" y="309">LAN · usuarios</text>
+              <rect class="node" x="246" y="267" width="188" height="57" rx="8"/>
+              <text class="node-label" x="340" y="291">WI-FI</text><text class="node-sub" x="340" y="309">acceso inalámbrico</text>
+              <rect class="node-sec" x="466" y="267" width="188" height="57" rx="8"/>
+              <text class="node-label" x="560" y="291">VIDEOVIGILANCIA</text><text class="node-sub" x="560" y="309">CCTV · NVR (conceptual)</text>
+              <rect class="node-sec" x="676" y="267" width="188" height="57" rx="8"/>
+              <text class="node-label" x="770" y="291">ALARMA</text><text class="node-sub" x="770" y="309">panel · subsistema</text>
+              <text x="450" y="390" class="node-sub">Vista lógica de alto nivel · sin ubicaciones, rutas físicas ni parámetros reales</text>
+            </svg>
+          </div>
+          <div class="blueprint-caption"><span>ARCHIVO: planos-red-demo.pdf</span><span>ESTADO: DESCUBIERTO EN SIMULACIÓN</span><span>CLASIFICACIÓN: MATERIAL ILUSTRATIVO</span></div>
+          <p class="blueprint-note"><strong>Nota de publicación:</strong> este esquema es genérico y no es el plano original de un inmueble. No muestra posiciones de cámaras, sensores, paneles, racks, rutas de cableado ni otros detalles que puedan comprometer la seguridad física. Para publicar planos reales, utiliza una copia revisada y sanitizada con autorización del responsable.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section" id="sobre-mi">
+      <div class="container about-grid">
+        <div class="about-highlight reveal">
+          <div class="big-number">IT<span class="gradient-text">+</span></div>
+          <h3>Tecnología aplicada a problemas reales</h3>
+          <p>Me interesa entender cómo funciona cada sistema, identificar necesidades y construir soluciones que sean útiles, mantenibles y claras para sus usuarios.</p>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">Sobre mí</span>
+          <h2>Conecto la infraestructura con la <span class="gradient-text">solución.</span></h2>
+          <p>Soy un perfil orientado a informática, redes y telecomunicaciones, con experiencia práctica en instalación de cámaras de seguridad y cableado estructurado. También desarrollo y documento proyectos tecnológicos propios.</p>
+          <p>Busco seguir fortaleciendo mis capacidades técnicas, trabajar en equipo y aportar en actividades de implementación, soporte y mejora de infraestructura tecnológica.</p>
+          <div class="principles">
+            <div class="principle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Aprendizaje continuo</div>
+            <div class="principle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Resolución de problemas</div>
+            <div class="principle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Trabajo técnico práctico</div>
+            <div class="principle"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Documentación</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="habilidades">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Competencias</span><h2>Áreas en las que <span class="gradient-text">trabajo</span></h2><p>Conocimientos y herramientas vinculados a mi experiencia práctica, proyectos personales y prácticas técnicas.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg></div><h3>Redes y conectividad</h3><p>Fundamentos de redes, direccionamiento, VLAN, enrutamiento y diagnóstico de conectividad.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8 12 3l9 5v8l-9 5-9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Infraestructura física</h3><p>Instalación de cámaras de seguridad y trabajos de implementación de cableado estructurado.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 9-2 3 2 3m6-6 2 3-2 3m-2-7-2 8"/></svg></div><h3>Herramientas de software</h3><p>Desarrollo de utilidades en Python y creación de interfaces para tareas técnicas.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6M7 16h3"/></svg></div><h3>Sistemas y seguridad</h3><p>Prácticas con Windows Server, FortiGate y herramientas de diagnóstico en entornos autorizados.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Trayectoria</span><h2>Experiencia <span class="gradient-text">profesional</span></h2><p>Experiencia práctica en instalaciones de infraestructura tecnológica.</p></div>
+        <article class="experience-card reveal">
+          <div><div class="experience-label">Experiencia laboral</div><h3>WOS Telecomunicaciones</h3><div class="role">Instalación de sistemas y redes</div></div>
+          <div><p>Participación en trabajos de implementación de soluciones de seguridad y conectividad.</p><ul class="experience-list"><li>Instalación de cámaras de seguridad y sistemas de videovigilancia (CCTV).</li><li>Implementación de cableado estructurado para infraestructura de red.</li><li>Apoyo en actividades de instalación y puesta en marcha de componentes tecnológicos.</li></ul></div>
+        </article>
+      </div>
+    </section>
+
+
+
+    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Career log · historial profesional</span>
+          <h2 id="timeline-title">Línea de tiempo <span class="gradient-text">profesional</span></h2>
+          <p>Hitos de formación, desarrollo de software, investigación técnica y experiencia laboral, ordenados según las fechas disponibles en tu CV.</p>
+        </div>
+        <ol class="career-timeline">
+          <li class="timeline-item reveal">
+            <article class="timeline-card">
+              <span class="timeline-date">2024 — ACTUALIDAD</span>
+              <div class="timeline-content">
+                <span class="timeline-kind">Open source · Desarrollo de software</span>
+                <h3>BIOS Mod Suite · Desarrollador y mantenedor</h3>
+                <p>Desarrollo y mantenimiento de una suite en Python con interfaz gráfica para el análisis e ingeniería inversa de firmware UEFI, incluyendo flujos de trabajo para Aptio V e Insyde.</p>
+                <a href="https://github.com/ProHacknet/Bios-Mod-Suite" target="_blank" rel="noopener noreferrer">Consultar repositorio ↗</a>
+              </div>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <article class="timeline-card">
+              <span class="timeline-date">AGO. 2025 — ACTUALIDAD</span>
+              <div class="timeline-content">
+                <span class="timeline-kind">Formación académica</span>
+                <h3>SENATI · Profesional Técnico en Ciberseguridad</h3>
+                <p>Formación técnica en ciberseguridad, con aprendizaje aplicado a redes, sistemas, análisis y herramientas de seguridad.</p>
+              </div>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <article class="timeline-card">
+              <span class="timeline-date">AGO. 2025 — ACTUALIDAD</span>
+              <div class="timeline-content">
+                <span class="timeline-kind">Experiencia laboral</span>
+                <h3>Sociedad Agrícola Virú S.A. · Operario de Producción</h3>
+                <p>Experiencia en entorno industrial, ejecución de protocolos de producción, cumplimiento de estándares de calidad y gestión de tiempos operativos.</p>
+              </div>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <article class="timeline-card">
+              <span class="timeline-date">MAY. 2026 — ACTUALIDAD</span>
+              <div class="timeline-content">
+                <span class="timeline-kind">Investigación técnica · UEFI / C</span>
+                <h3>Investigación de firmware · Laboratorio UEFI / C</h3>
+                <p>Trabajo con aplicaciones EFI nativas y compilación mediante GNU-EFI y Makefiles en Kali Linux; estudio de MMIO, NVRAM y restricciones BIOS Lock.</p>
+              </div>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <article class="timeline-card">
+              <span class="timeline-date">MAY. 2026</span>
+              <div class="timeline-content">
+                <span class="timeline-kind">Laboratorio técnico · Seguridad de redes</span>
+                <h3>Hardening de redes · MikroTik</h3>
+                <p>Prácticas de auditoría y configuración de routers MikroTik, aplicando listas de control de acceso (ACL) como respuesta a incidentes de red.</p>
+              </div>
+            </article>
+          </li>
+        </ol>
+        <div class="timeline-undated reveal"><strong>Hito adicional · fecha por confirmar:</strong> experiencia técnica en WOS Telecomunicaciones, con instalación de cámaras de seguridad y cableado estructurado. El periodo no se muestra porque aún no está indicado.</div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="proyectos">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Portafolio técnico</span><h2>Proyectos <span class="gradient-text">destacados</span></h2><p>Una selección de herramientas y soluciones que he desarrollado o que se encuentran en etapa de desarrollo.</p></div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-visual"><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="window-body"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+            <div class="project-content"><div class="project-topline"><span class="project-type">Proyecto personal</span><span class="status">En desarrollo</span></div><h3>LANSync / LICEO Workspace</h3><p>Aplicación de escritorio para descubrir equipos en una red local, emparejar dispositivos y compartir carpetas o transferir archivos entre computadoras.</p><div class="tags"><span class="tag">Windows</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PySide6</span><span class="tag">LAN</span></div><span class="project-link">Proyecto en evolución <span aria-hidden="true">↗</span></span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual"><div class="project-symbol">Wi-Fi</div></div>
+            <div class="project-content"><div class="project-topline"><span class="project-type">Herramienta de auditoría</span><span class="status neutral">Repositorio público</span></div><h3>WiFi Audit GUI</h3><p>Interfaz gráfica desarrollada en Python para apoyar tareas de auditoría inalámbrica, análisis de capturas y generación de diccionarios en laboratorios autorizados.</p><div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Aircrack-ng</span><span class="tag">Ciberseguridad</span></div><a class="project-link" href="https://github.com/ProHacknet/wifi-audit-gui" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual"><div class="project-symbol">BIOS</div></div>
+            <div class="project-content"><div class="project-topline"><span class="project-type">Herramienta de firmware</span><span class="status neutral">Versión publicada</span></div><h3>BIOS Mod Suite</h3><p>Suite para analizar archivos de firmware BIOS/UEFI, localizar variables de configuración y obtener información técnica para su revisión.</p><div class="tags"><span class="tag">BIOS / UEFI</span><span class="tag">Firmware</span><span class="tag">Análisis</span><span class="tag">Windows</span></div><a class="project-link" href="https://github.com/ProHacknet/Bios-Mod-Suite" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual"><div class="project-symbol">NET</div></div>
+            <div class="project-content"><div class="project-topline"><span class="project-type">Laboratorio técnico</span><span class="status neutral">Práctica académica</span></div><h3>Administración de redes</h3><p>Prácticas de configuración y simulación de redes con VLAN, OSPF, NAT/PAT y listas de control de acceso.</p><div class="tags"><span class="tag">Cisco Packet Tracer</span><span class="tag">VLAN</span><span class="tag">OSPF</span><span class="tag">ACL</span></div><span class="project-link">Prácticas de laboratorio</span></div>
+          </article>
+        </div>
+
+        <section class="evidence-section" id="evidencias" aria-labelledby="evidence-title">
+          <div class="evidence-heading reveal">
+            <div><span class="eyebrow">Pruebas visuales</span><h3 id="evidence-title">Evidencias de los proyectos en GitHub</h3><p>Capturas compartidas para mostrar el trabajo y las interfaces de los proyectos.</p></div>
+            <div class="evidence-repos">
+              <a href="https://github.com/ProHacknet/wifi-audit-gui" target="_blank" rel="noopener noreferrer">WiFi Audit GUI ↗</a>
+              <a href="https://github.com/ProHacknet/Bios-Mod-Suite" target="_blank" rel="noopener noreferrer">BIOS Mod Suite ↗</a>
+            </div>
+          </div>
+          <div class="evidence-carousel reveal" id="evidenceCarousel" data-at-start="true" data-at-end="false">
+            <div class="evidence-track" id="evidenceTrack" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Carrusel de evidencias. Desliza o usa las flechas del teclado para ver más capturas.">
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-6609f6db-255f-4edc-8fc2-b672c62d5bbc.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 01 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-6609f6db-255f-4edc-8fc2-b672c62d5bbc.png" alt="Captura de evidencia 01 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 01</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-ea7d5f9a-e57c-42de-8512-f42bd4a91bf9.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 02 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-ea7d5f9a-e57c-42de-8512-f42bd4a91bf9.png" alt="Captura de evidencia 02 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 02</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-fa4c7ed0-42f2-4aa2-a47f-ea6729e44223.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 03 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-fa4c7ed0-42f2-4aa2-a47f-ea6729e44223.png" alt="Captura de evidencia 03 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 03</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-702a5d06-d1b1-4f03-928a-7bbe752a21e2.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 04 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-702a5d06-d1b1-4f03-928a-7bbe752a21e2.png" alt="Captura de evidencia 04 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 04</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-d6ca7616-bf5d-44b8-8015-af8eb2b034cd.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 05 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-d6ca7616-bf5d-44b8-8015-af8eb2b034cd.png" alt="Captura de evidencia 05 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 05</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-b68d1e9b-02dc-45cd-998b-1ce297db52bd.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 06 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-b68d1e9b-02dc-45cd-998b-1ce297db52bd.png" alt="Captura de evidencia 06 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 06</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-ca218654-bfca-4874-8803-0d5416a0c623.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 07 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-ca218654-bfca-4874-8803-0d5416a0c623.png" alt="Captura de evidencia 07 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 07</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-42696c7b-d3ea-46cd-b63a-399a3a4ed71d.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 08 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-42696c7b-d3ea-46cd-b63a-399a3a4ed71d.png" alt="Captura de evidencia 08 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 08</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+          <figure class="evidence-card">
+            <a href="https://cdn.phototourl.com/member/2026-12-02-b09364ee-87ec-40a5-a55a-2fc4e4e108f4.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir evidencia 09 en tamaño completo">
+              <img draggable="false" src="https://cdn.phototourl.com/member/2026-12-02-b09364ee-87ec-40a5-a55a-2fc4e4e108f4.png" alt="Captura de evidencia 09 de los proyectos publicados en GitHub" loading="lazy" decoding="async">
+              <figcaption><span>Evidencia visual 09</span><span>Ampliar ⤢</span></figcaption>
+            </a>
+          </figure>
+            </div>
+            <div class="evidence-controls">
+              <span class="evidence-count" id="evidenceCount" aria-live="off">01–02 / 09</span>
+              <div class="evidence-progress" aria-hidden="true"><span id="evidenceThumb"></span></div>
+              <span class="evidence-hint" aria-hidden="true">← Desliza →</span>
+              <div class="evidence-buttons">
+                <button class="evidence-btn" type="button" id="evidencePrev" aria-label="Ver evidencias anteriores">‹</button>
+                <button class="evidence-btn" type="button" id="evidenceNext" aria-label="Ver más evidencias">›</button>
+              </div>
+            </div>
+          </div>
+          <p class="evidence-footnote">Desliza, arrastra o usa las flechas para recorrer las capturas; selecciona una para ampliarla y navegar entre todas. Las imágenes se cargan desde el servicio externo donde fueron compartidas.</p>
+          <div class="drive-evidence reveal" aria-labelledby="drive-evidence-title">
+            <div class="drive-evidence-head">
+              <div>
+                <span class="eyebrow">Galería sincronizada</span>
+                <h3 id="drive-evidence-title">Más evidencias desde Google Drive</h3>
+                <p>Fotografías y archivos visuales de la carpeta de evidencias. La cuadrícula se carga directamente desde Google Drive.</p>
+              </div>
+              <a class="drive-evidence-link" href="https://drive.google.com/drive/folders/1qu6vB9ZmAbhdEpN5Bxon36L00EaNmRJl?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir carpeta en Drive ↗</a>
+            </div>
+            <div class="drive-frame-wrap">
+              <iframe class="drive-frame" src="https://drive.google.com/embeddedfolderview?id=1qu6vB9ZmAbhdEpN5Bxon36L00EaNmRJl#grid" title="Galería de evidencias alojada en Google Drive" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="drive-evidence-note">Para que las imágenes se muestren a todos los visitantes, configura la carpeta en Google Drive como «Cualquier persona con el enlace» con permiso de lector. Si la vista incrustada no carga, usa el botón para abrir la carpeta directamente.</p>
+          </div>
+        </section>
+        <div class="notice"><strong>Uso responsable:</strong> las herramientas de auditoría y análisis se presentan con fines educativos y para pruebas en equipos, redes y firmware propios o con autorización. La modificación de firmware puede dejar un equipo inutilizable.</div>
+      </div>
+    </section>
+
+
+
+    <section class="section htb-section" id="certificaciones" aria-labelledby="htb-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Security learning · Hack The Box</span>
+          <h2 id="htb-title">Certificaciones y <span class="gradient-text">logros técnicos</span></h2>
+          <p>Logros de aprendizaje y práctica en la plataforma Hack The Box, junto con acceso al perfil público para consultar el historial completo.</p>
+        </div>
+        <div class="htb-grid">
+          <article class="htb-card reveal">
+            <div class="htb-card-top"><span class="htb-mark">HTB</span><span class="htb-type">Labs · Machine achievement</span></div>
+            <h3>Logro de máquina · Hack The Box</h3>
+            <p>Comprobante de logro de máquina en HTB Labs. Abre la página oficial para revisar el registro y sus detalles.</p>
+            <a class="htb-link" href="https://labs.hackthebox.com/achievement/machine/1844641/288" target="_blank" rel="noopener noreferrer">Ver logro en HTB ↗</a>
+          </article>
+          <article class="htb-card reveal">
+            <div class="htb-card-top"><span class="htb-mark">HTB</span><span class="htb-type">Academy · Achievement</span></div>
+            <h3>Logro de aprendizaje · HTB Academy</h3>
+            <p>Registro de logro académico dentro de HTB Academy. Consulta el comprobante directamente en la plataforma.</p>
+            <a class="htb-link" href="https://academy.hackthebox.com/achievement/1182246/15" target="_blank" rel="noopener noreferrer">Ver logro de Academy ↗</a>
+          </article>
+          <div class="htb-profile reveal">
+            <div><strong>Perfil público de Hack The Box</strong><p>Consulta el perfil de ProHacknet y revisa los logros y actividad disponibles en la plataforma.</p></div>
+            <a href="https://profile.hackthebox.com/profile/01a01afc-3d37-71a9-86de-43e36964fd5e?utm_medium=copy_url" target="_blank" rel="noopener noreferrer">Abrir perfil HTB ↗</a>
+          </div>
+        </div>
+        <div class="htb-proof reveal">
+          <h3>Capturas de respaldo</h3>
+          <p>Tres evidencias visuales compartidas por el autor. Selecciona cada elemento para abrir la imagen en ImgBB.</p>
+          <div class="htb-proof-links">
+            <a class="htb-proof-link" href="https://ibb.co/v6LcbJBP" target="_blank" rel="noopener noreferrer"><span class="htb-proof-number">01</span><span><b>Captura de logro HTB</b><small>Abrir evidencia visual ↗</small></span></a>
+            <a class="htb-proof-link" href="https://ibb.co/ZphMtPD7" target="_blank" rel="noopener noreferrer"><span class="htb-proof-number">02</span><span><b>Captura de Academy</b><small>Abrir evidencia visual ↗</small></span></a>
+            <a class="htb-proof-link" href="https://ibb.co/dJ5WPvC5" target="_blank" rel="noopener noreferrer"><span class="htb-proof-number">03</span><span><b>Evidencia complementaria</b><small>Abrir imagen en ImgBB ↗</small></span></a>
+          </div>
+        </div>
+        <p class="htb-disclaimer"><strong>Nota:</strong> los dos primeros elementos se presentan como logros de HTB (Machine y Academy), no como certificaciones profesionales independientes. Los nombres concretos de la máquina o del módulo se pueden añadir después de verificar los comprobantes.</p>
+      </div>
+    </section>
+
+    <section class="section" id="formacion">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Aprendizaje aplicado</span><h2>Prácticas y <span class="gradient-text">laboratorios</span></h2><p>Experiencias técnicas realizadas en entornos de formación y simulación.</p></div>
+        <div class="learning-box">
+          <article class="learning-item reveal"><h3>Windows Server</h3><p>Prácticas relacionadas con administración de sistemas, servicios de red y conceptos de Active Directory.</p></article>
+          <article class="learning-item reveal"><h3>FortiGate</h3><p>Laboratorios de configuración de seguridad perimetral, políticas y conceptos de administración de firewall.</p></article>
+          <article class="learning-item reveal"><h3>Cisco Packet Tracer</h3><p>Diseño y simulación de topologías, segmentación mediante VLAN y configuración de enrutamiento.</p></article>
+          <article class="learning-item reveal"><h3>Soporte e infraestructura TI</h3><p>Aprendizaje práctico sobre conectividad, diagnóstico, componentes y despliegue de infraestructura.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div><span class="eyebrow">Contacto</span><h2>¿Hablamos de <span class="gradient-text">tecnología?</span></h2><p>Estoy interesado en oportunidades y colaboraciones relacionadas con informática, redes, telecomunicaciones y soporte tecnológico. Puedes encontrarme en LinkedIn o revisar mis proyectos en GitHub.</p></div>
+          <div class="contact-actions"><a class="button button-primary" href="https://www.linkedin.com/in/juan-carlos-rojas-bacilio-163697197/" target="_blank" rel="noopener noreferrer">Contactar por LinkedIn ↗</a><a class="button button-secondary" href="https://github.com/ProHacknet" target="_blank" rel="noopener noreferrer">Ver GitHub ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <dialog class="evidence-modal" id="evidenceModal" aria-label="Vista ampliada de evidencia">
+    <button class="modal-close" type="button" id="modalClose" aria-label="Cerrar imagen">×</button>
+    <button class="modal-nav modal-prev" type="button" id="modalPrev" aria-label="Evidencia anterior">‹</button>
+    <button class="modal-nav modal-next" type="button" id="modalNext" aria-label="Evidencia siguiente">›</button>
+    <img id="modalImage" src="" alt="Evidencia ampliada del portafolio" draggable="false">
+    <div class="modal-meta"><p id="modalCaption"></p><span class="modal-count" id="modalCount"></span></div>
+  </dialog>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Juan Carlos Rojas Bacilio · Portafolio profesional</span><div class="footer-links"><a href="https://www.linkedin.com/in/juan-carlos-rojas-bacilio-163697197/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ProHacknet" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#terminal">CLI</a><a href="#inicio">Volver arriba ↑</a></div></div></footer>
+
+  <script>
+    (() => {
+      const terminalForm = document.getElementById('terminalForm');
+      const terminalInput = document.getElementById('terminalInput');
+      const terminalOutput = document.getElementById('terminalOutput');
+      const commandHistory = [];
+      let historyIndex = 0;
+
+      const addTerminalNode = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        terminalOutput.appendChild(node);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        return node;
+      };
+      const addCommandLine = command => {
+        const line = addTerminalNode('div', 'terminal-command');
+        const prompt = document.createElement('span');
+        prompt.className = 'prompt';
+        prompt.textContent = 'visitor@jcrb:~$ ';
+        const value = document.createElement('span');
+        value.textContent = command;
+        line.append(prompt, value);
+      };
+      const addOutput = (text, className = '') => addTerminalNode('div', `terminal-output ${className}`.trim(), text);
+      const addOutputLinks = (items) => {
+        const line = addTerminalNode('div', 'terminal-output');
+        items.forEach((item, i) => {
+          if (i) line.append(document.createTextNode('  ·  '));
+          const link = document.createElement('a');
+          link.href = item.href;
+          link.textContent = item.label;
+          if (item.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+          line.appendChild(link);
+        });
+      };
+      const scrollToSection = id => {
+        const section = document.getElementById(id);
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      // Laboratorio completamente ficticio: ningún comando realiza conexiones ni escaneos reales.
+      const labState = { scanned: false, enumerated: false, connected: false, inventoryRead: false, planFound: false, unlocked: false };
+      const labTarget = '192.0.2.10'; // Dirección reservada para documentación y ejemplos.
+      const setLabStep = (id, done) => {
+        const element = document.getElementById(id);
+        if (element) element.classList.toggle('done', Boolean(done));
+      };
+      const refreshLabProgress = () => {
+        setLabStep('labStepScan', labState.scanned);
+        setLabStep('labStepEnum', labState.enumerated);
+        setLabStep('labStepShare', labState.connected && labState.inventoryRead);
+        setLabStep('labStepPlan', labState.unlocked);
+      };
+      const resetLab = () => {
+        Object.keys(labState).forEach(key => { labState[key] = false; });
+        refreshLabProgress();
+        const reward = document.getElementById('planos-demo');
+        if (reward) reward.hidden = true;
+      };
+
+      const helpText = [
+        'COMANDOS DEL PORTAFOLIO',
+        '  help / man             Mostrar esta ayuda',
+        '  whoami / about         Conocer mi perfil profesional',
+        '  skills                 Consultar competencias técnicas',
+        '  experience             Ver experiencia laboral',
+        '  timeline               Consultar línea de tiempo profesional',
+        '  projects               Explorar proyectos y repositorios',
+        '  evidence               Consultar evidencias visuales',
+        '  certifications / htb    Ver logros y perfil de Hack The Box',
+        '  education              Ver prácticas y laboratorios',
+        '  contact                Ver canales profesionales',
+        '  social                 Abrir perfiles profesionales',
+        '  open [sección]         Ir a una sección del portafolio',
+        '',
+        'RETO DE LABORATORIO (SIMULADO)',
+        '  mission                Leer objetivo y alcance del reto',
+        '  scan 192.0.2.10        Reconocimiento ficticio del host',
+        '  enum smb               Enumerar recursos compartidos',
+        '  connect public_docs    Entrar al recurso de demostración',
+        '  ls                     Listar archivos del recurso',
+        '  cat network-inventory.txt  Leer una pista',
+        '  find planos            Localizar el archivo de planos demo',
+        '  download planos-red-demo.pdf  Desbloquear el esquema',
+        '  status                 Consultar progreso del reto',
+        '  exit                   Salir del recurso simulado',
+        '  reset-lab              Reiniciar el reto',
+        '',
+        'Consejo: ejecuta mission y sigue las pistas en orden.',
+        'La IP pertenece a un entorno de ejemplo; no se contacta ningún equipo real.'
+      ].join('\n');
+      const commands = {
+        help: () => addOutput(helpText),
+        man: () => addOutput(helpText),
+        mission: () => {
+          addOutput(`MISIÓN: ARCHIVO DE PLANOS
+Objetivo: descubrir un documento de demostración expuesto por una configuración ficticia de recursos compartidos.
+Alcance autorizado: laboratorio local simulado en esta misma página. Host de práctica: ${labTarget}.
+Reglas: no hay equipos reales, credenciales, exploits ni tráfico de red. Solo sigue las pistas y documenta el recurso publicado.`, 'term-good');
+          addOutput('PASOS: 1) scan 192.0.2.10  2) enum smb  3) connect public_docs  4) cat network-inventory.txt  5) find planos  6) download planos-red-demo.pdf', 'term-muted');
+        },
+        scan: (target = '') => {
+          if (target && target !== labTarget) { addOutput('Este laboratorio solo reconoce el host ficticio ' + labTarget + '. No se permite cambiar el objetivo de la simulación.', 'term-warn'); return; }
+          labState.scanned = true;
+          labState.enumerated = false; labState.connected = false; labState.inventoryRead = false; labState.planFound = false; labState.unlocked = false;
+          const oldReward = document.getElementById('planos-demo'); if (oldReward) oldReward.hidden = true;
+          refreshLabProgress();
+          addOutput(`SIMULACIÓN NMAP · TARGET ${labTarget}
+Host de laboratorio: ACTIVO (resultado ficticio)
+PORT     STATE   SERVICE
+22/tcp   open    ssh (simulado)
+80/tcp   open    http (simulado)
+445/tcp  open    microsoft-ds / SMB (simulado)
+
+Pista: el siguiente paso es revisar los recursos SMB. Ejecuta: enum smb`, 'term-good');
+        },
+        nmap: (target = '') => commands.scan(target),
+        enum: (kind = '') => {
+          if (kind && kind !== 'smb' && kind !== '445') { addOutput('Servicio no disponible. Prueba: enum smb', 'term-warn'); return; }
+          if (!labState.scanned) { addOutput('Primero realiza el reconocimiento del host: scan ' + labTarget, 'term-warn'); return; }
+          labState.enumerated = true; labState.connected = false; labState.inventoryRead = false; labState.planFound = false;
+          refreshLabProgress();
+          addOutput(`ENUMERACIÓN SMB · ${labTarget}
+[+] public_docs     READ · acceso de invitado (simulado)
+[-] engineering     DENIED · requiere autorización
+[+] Mensaje del servidor: “Consulta el inventario en public_docs”.
+No se han probado contraseñas ni realizado intentos de acceso fuera del alcance.`, 'term-good');
+          addOutput('Para continuar: connect public_docs', 'term-muted');
+        },
+        connect: (share = '') => {
+          if (!labState.enumerated) { addOutput('No hay recursos enumerados. Ejecuta primero: enum smb', 'term-warn'); return; }
+          if (!/^public_docs$/i.test(share || '')) { addOutput('Recurso no disponible en el laboratorio. Recurso permitido: public_docs', 'term-warn'); return; }
+          labState.connected = true; labState.inventoryRead = false; labState.planFound = false;
+          refreshLabProgress();
+          addOutput(`Conectado a //${labTarget}/public_docs
+[SIMULACIÓN] Sesión de solo lectura establecida. Escribe ls para listar los archivos.`, 'term-good');
+        },
+        cat: (filename = '') => {
+          if (!labState.connected) { addOutput('No hay recurso montado. Ejecuta connect public_docs', 'term-warn'); return; }
+          if (!/^network-inventory\.txt$/i.test(filename || '')) { addOutput('Archivo no disponible. Prueba: cat network-inventory.txt', 'term-warn'); return; }
+          labState.inventoryRead = true; refreshLabProgress();
+          addOutput(`network-inventory.txt
+----------------------
+Entorno: DEMO-NET
+Recurso: public_docs (lectura)
+Nota del administrador: “El respaldo gráfico de práctica quedó en /archive. Revisar el nombre del documento antes de cerrar el informe”.
+
+Pista: busca el archivo cuyo nombre contiene “planos”.`, 'term-good');
+        },
+        find: (query = '') => {
+          if (!labState.connected || !labState.inventoryRead) { addOutput('Primero conecta public_docs y lee network-inventory.txt para obtener la pista.', 'term-warn'); return; }
+          if (!/plano/i.test(query || '')) { addOutput('Pista: utiliza find planos', 'term-warn'); return; }
+          labState.planFound = true; refreshLabProgress();
+          addOutput(`BÚSQUEDA EN EL RECURSO DE PRUEBA
+1 resultado encontrado:
+/archive/planos-red-demo.pdf
+
+El documento es una maqueta conceptual y no contiene planos físicos de un edificio real. Ejecuta download planos-red-demo.pdf para visualizar la recompensa.`, 'term-good');
+        },
+        download: (filename = '') => {
+          if (!labState.planFound) { addOutput('Todavía no has localizado el documento. Completa la búsqueda con: find planos', 'term-warn'); return; }
+          if (!/planos-red-demo\.pdf/i.test(filename || '')) { addOutput('Archivo de demostración disponible: planos-red-demo.pdf', 'term-warn'); return; }
+          labState.unlocked = true; refreshLabProgress();
+          const reward = document.getElementById('planos-demo');
+          if (reward) { reward.hidden = false; }
+          addOutput(`ARCHIVO RECUPERADO · planos-red-demo.pdf
+[OK] Secuencia completada. Se ha desbloqueado el esquema conceptual sanitizado al final de esta sección.
+[INFO] No se ha descargado ni modificado ningún archivo de un equipo real.`, 'term-good');
+          scrollToSection('planos-demo');
+        },
+        status: () => {
+          const checks = [labState.scanned, labState.enumerated, labState.connected && labState.inventoryRead, labState.planFound, labState.unlocked];
+          addOutput('PROGRESO DEL LABORATORIO\n' + checks.map((done, i) => `${done ? '[✓]' : '[ ]'} ${['Reconocimiento', 'Enumeración SMB', 'Lectura de inventario', 'Localización del plano', 'Plano desbloqueado'][i]}`).join('\n'), labState.unlocked ? 'term-good' : '');
+        },
+        exit: () => {
+          labState.connected = false; refreshLabProgress();
+          addOutput('Sesión de recurso cerrada. El progreso del reto se conserva. Escribe connect public_docs para volver a entrar o reset-lab para reiniciar.', 'term-muted');
+        },
+        'reset-lab': () => {
+          resetLab();
+          addOutput('Laboratorio reiniciado. Escribe mission para comenzar de nuevo.', 'term-good');
+        },
+        whoami: () => {
+          addOutput('IDENTIDAD PROFESIONAL\nJuan Carlos Rojas Bacilio\nPerfil orientado a informática, redes y telecomunicaciones. Experiencia práctica en instalación de CCTV y cableado estructurado; desarrollo de herramientas de software y laboratorios técnicos.', 'term-good');
+          addOutput('Ubicación indicada en el portafolio: La Libertad, Perú.\nEnfoque: infraestructura TI · conectividad · desarrollo técnico · ciberseguridad aplicada.');
+          addOutputLinks([{label:'LinkedIn', href:'https://www.linkedin.com/in/juan-carlos-rojas-bacilio-163697197/', external:true}, {label:'GitHub / ProHacknet', href:'https://github.com/ProHacknet', external:true}]);
+        },
+        about: () => commands.whoami(),
+        skills: () => addOutput('COMPETENCIAS TÉCNICAS\n[01] Redes: fundamentos TCP/IP, direccionamiento, VLAN, OSPF, NAT/PAT y ACL en laboratorios.\n[02] Infraestructura: CCTV, cableado estructurado y conectividad.\n[03] Software: Python, interfaces gráficas y utilidades técnicas.\n[04] Sistemas y seguridad: prácticas con Windows Server, FortiGate y auditorías en entornos autorizados.'),
+        habilidades: () => commands.skills(),
+        timeline: () => {
+          addOutput('LÍNEA DE TIEMPO PROFESIONAL\n2024 — Actualidad: BIOS Mod Suite · desarrollo Open Source.\nAgo. 2025 — Actualidad: SENATI · Profesional Técnico en Ciberseguridad.\nAgo. 2025 — Actualidad: Sociedad Agrícola Virú S.A. · Operario de Producción.\nMay. 2026 — Actualidad: Investigación de firmware · Laboratorio UEFI / C.\nMay. 2026: Hardening de redes · MikroTik y ACL.\nWOS Telecomunicaciones: experiencia CCTV y cableado estructurado; fecha pendiente de confirmar.');
+          scrollToSection('timeline');
+        },
+        experience: () => {
+          addOutput('EXPERIENCIA LABORAL · WOS TELECOMUNICACIONES\n• Instalación de cámaras de seguridad y sistemas de videovigilancia (CCTV).\n• Implementación de cableado estructurado para infraestructura de red.\n• Apoyo en actividades de instalación y puesta en marcha de componentes tecnológicos.');
+          addOutput('No se muestran fechas ni cargos adicionales porque no han sido confirmados en el material disponible.', 'term-muted');
+          scrollToSection('experiencia');
+        },
+        experiencia: () => commands.experience(),
+        trayectoria: () => commands.timeline(),
+        projects: () => {
+          addOutput('PROYECTOS DESTACADOS\n[01] WiFi Audit GUI — interfaz Python/Tkinter para apoyar auditorías inalámbricas, análisis de capturas y generación de diccionarios en laboratorios autorizados.\n[02] BIOS Mod Suite — análisis de firmware BIOS/UEFI y localización de variables de configuración. La modificación de firmware implica riesgos.\n[03] LANSync / LICEO Workspace — aplicación Windows para descubrimiento LAN, emparejamiento y transferencia/compartición de archivos. Estado: en desarrollo.');
+          addOutputLinks([{label:'WiFi Audit GUI ↗', href:'https://github.com/ProHacknet/wifi-audit-gui', external:true}, {label:'BIOS Mod Suite ↗', href:'https://github.com/ProHacknet/Bios-Mod-Suite', external:true}]);
+          scrollToSection('proyectos');
+        },
+        proyectos: () => commands.projects(),
+        evidence: () => {
+          addOutput('EVIDENCIAS VISUALES\nEl portafolio incluye capturas de los proyectos compartidas por el autor. Selecciona una tarjeta para ampliar la imagen y usa los enlaces para consultar el código fuente.');
+          addOutputLinks([{label:'Ver galería de evidencias ↘', href:'#evidencias'}, {label:'WiFi Audit GUI ↗', href:'https://github.com/ProHacknet/wifi-audit-gui', external:true}, {label:'BIOS Mod Suite ↗', href:'https://github.com/ProHacknet/Bios-Mod-Suite', external:true}]);
+          scrollToSection('evidencias');
+        },
+        evidencias: () => commands.evidence(),
+        certifications: () => {
+          addOutput('HACK THE BOX · LOGROS Y PERFIL\n[01] Machine achievement · HTB Labs\n[02] Academy achievement · HTB Academy\nLos enlaces oficiales permiten consultar cada logro en la plataforma.');
+          addOutputLinks([
+            {label:'Machine achievement ↗', href:'https://labs.hackthebox.com/achievement/machine/1844641/288', external:true},
+            {label:'Academy achievement ↗', href:'https://academy.hackthebox.com/achievement/1182246/15', external:true},
+            {label:'Perfil HTB ↗', href:'https://profile.hackthebox.com/profile/01a01afc-3d37-71a9-86de-43e36964fd5e?utm_medium=copy_url', external:true}
+          ]);
+          scrollToSection('certificaciones');
+        },
+        htb: () => commands.certifications(),
+        logros: () => commands.certifications(),
+        education: () => {
+          addOutput('PRÁCTICAS Y LABORATORIOS\n• Cisco Packet Tracer: VLAN, OSPF, NAT/PAT y ACL.\n• Windows Server: conceptos de administración de sistemas y Active Directory.\n• FortiGate: prácticas de seguridad perimetral, políticas y firewall.\n• Soporte e infraestructura TI: conectividad, diagnóstico y componentes.');
+          scrollToSection('formacion');
+        },
+        formacion: () => commands.education(),
+        contact: () => {
+          addOutput('CANALES DE CONTACTO\nPuedes revisar mi trayectoria profesional en LinkedIn y mis proyectos técnicos en GitHub.');
+          addOutputLinks([{label:'LinkedIn ↗', href:'https://www.linkedin.com/in/juan-carlos-rojas-bacilio-163697197/', external:true}, {label:'GitHub ↗', href:'https://github.com/ProHacknet', external:true}]);
+          scrollToSection('contacto');
+        },
+        contacto: () => commands.contact(),
+        social: () => {
+          addOutput('PERFILES PROFESIONALES');
+          addOutputLinks([{label:'LinkedIn ↗', href:'https://www.linkedin.com/in/juan-carlos-rojas-bacilio-163697197/', external:true}, {label:'GitHub / ProHacknet ↗', href:'https://github.com/ProHacknet', external:true}]);
+        },
+        ls: () => {
+          if (labState.connected) addOutput('public_docs/\n├── welcome.txt\n├── network-inventory.txt\n└── archive/\n    └── (índice de documentos de demostración)', 'term-good');
+          else addOutput('DIRECTORIOS DEL PORTAFOLIO\n/about      Perfil profesional\n/skills     Competencias técnicas\n/experience Experiencia laboral\n/timeline   Línea de tiempo\n/projects   Proyectos de software y redes\n/evidence   Capturas y repositorios\n/certifications  Logros Hack The Box\n/education  Prácticas y laboratorios\n/contact   Canales profesionales\n/lab        Reto de descubrimiento simulado');
+        },
+        history: () => addOutput(commandHistory.length ? commandHistory.map((cmd, i) => `${String(i + 1).padStart(2, '0')}  ${cmd}`).join('\n') : 'Aún no hay comandos en el historial.'),
+        clear: () => { terminalOutput.innerHTML = ''; addOutput('Terminal limpia. Escribe help para ver los comandos disponibles.', 'term-good'); }
+      };
+      const openTargets = {
+        profile: 'sobre-mi', about: 'sobre-mi', skills: 'habilidades', experience: 'experiencia', timeline: 'timeline', trayectoria: 'timeline', projects: 'proyectos', evidence: 'evidencias', certifications: 'certificaciones', htb: 'certificaciones', logros: 'certificaciones', education: 'formacion', contact: 'contacto', terminal: 'terminal', lab: 'terminal'
+      };
+      const runCommand = raw => {
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+        commandHistory.push(trimmed);
+        historyIndex = commandHistory.length;
+        addCommandLine(trimmed);
+        const parts = trimmed.toLowerCase().split(/\s+/);
+        const command = parts[0];
+        const argument = parts.slice(1).join(' ');
+        if (command === 'open') {
+          const key = argument.replace(/^\//, '').replace(/\.html?$/, '');
+          if (key === 'planos' || key === 'planos-demo') {
+            if (!labState.unlocked) addOutput('Acceso bloqueado. Completa la misión con download planos-red-demo.pdf para descubrir el esquema.', 'term-warn');
+            else { const reward = document.getElementById('planos-demo'); if (reward) reward.hidden = false; scrollToSection('planos-demo'); }
+          } else if (key === 'wifi-audit-gui' || key === 'wifi') {
+            addOutput('Abriendo repositorio WiFi Audit GUI…', 'term-good');
+            window.open('https://github.com/ProHacknet/wifi-audit-gui', '_blank', 'noopener,noreferrer');
+          } else if (key === 'bios-mod-suite' || key === 'bios') {
+            addOutput('Abriendo repositorio BIOS Mod Suite…', 'term-good');
+            window.open('https://github.com/ProHacknet/Bios-Mod-Suite', '_blank', 'noopener,noreferrer');
+          } else if (openTargets[key]) {
+            addOutput(`Navegando a /${key} …`, 'term-good');
+            scrollToSection(openTargets[key]);
+          } else {
+            addOutput(`Ruta no reconocida: ${argument || '(vacía)'}. Ejecuta ls o help para consultar las rutas.`, 'term-warn');
+          }
+          return;
+        }
+        if (commands[command]) {
+          commands[command](argument);
+        } else {
+          addOutput(`Comando no reconocido: ${command}. Escribe help para ver los comandos disponibles.`, 'term-warn');
+        }
+      };
+      if (terminalForm && terminalInput && terminalOutput) {
+        terminalForm.addEventListener('submit', event => {
+          event.preventDefault();
+          const value = terminalInput.value;
+          terminalInput.value = '';
+          runCommand(value);
+          terminalInput.focus();
+        });
+        terminalInput.addEventListener('keydown', event => {
+          if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (commandHistory.length) { historyIndex = Math.max(0, historyIndex - 1); terminalInput.value = commandHistory[historyIndex]; }
+          } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            historyIndex = Math.min(commandHistory.length, historyIndex + 1);
+            terminalInput.value = historyIndex === commandHistory.length ? '' : commandHistory[historyIndex];
+          }
+        });
+        document.querySelectorAll('[data-command]').forEach(button => {
+          button.addEventListener('click', () => {
+            const command = button.getAttribute('data-command') || '';
+            terminalInput.value = command;
+            terminalForm.requestSubmit();
+            terminalInput.focus();
+          });
+        });
+      }
+
+      const header = document.getElementById('header');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const year = document.getElementById('year');
+
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      const updateHeader = () => {
+        if (header) header.classList.toggle('scrolled', window.scrollY > 16);
+      };
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menú');
+          });
+        });
+      }
+
+
+
+      /* ── Evidencias: carrusel + visor ampliado ─────────────────────── */
+      const evidenceCards = Array.from(document.querySelectorAll('.evidence-card'));
+      const totalEvidence = evidenceCards.length;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pad2 = n => String(n).padStart(2, '0');
+      const evCarousel = document.getElementById('evidenceCarousel');
+      const evTrack = document.getElementById('evidenceTrack');
+      const evCount = document.getElementById('evidenceCount');
+      const evThumb = document.getElementById('evidenceThumb');
+      const evPrev = document.getElementById('evidencePrev');
+      const evNext = document.getElementById('evidenceNext');
+
+      const trackGap = () => parseFloat(getComputedStyle(evTrack).columnGap) || 16;
+      const cardStep = () => (evidenceCards[0] ? evidenceCards[0].offsetWidth : 1) + trackGap();
+      const pageSize = () => Math.max(1, Math.floor((evTrack.clientWidth + trackGap()) / cardStep()));
+      const currentIndex = () => Math.round(evTrack.scrollLeft / cardStep());
+      const goToCard = (index, smooth = true) => {
+        const card = evidenceCards[Math.max(0, Math.min(totalEvidence - 1, index))];
+        if (card) evTrack.scrollTo({ left: card.offsetLeft, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+      };
+      const visibleRange = () => {
+        const box = evTrack.getBoundingClientRect();
+        const visible = [];
+        evidenceCards.forEach((card, i) => {
+          const r = card.getBoundingClientRect();
+          const overlap = Math.min(r.right, box.right) - Math.max(r.left, box.left);
+          if (r.width && overlap / r.width >= 0.55) visible.push(i);
+        });
+        if (!visible.length) { const i = Math.min(totalEvidence - 1, currentIndex()); return [i, i]; }
+        return [visible[0], visible[visible.length - 1]];
+      };
+
+      if (evCarousel && evTrack && totalEvidence) {
+        let ticking = false;
+        const updateCarousel = () => {
+          ticking = false;
+          const max = evTrack.scrollWidth - evTrack.clientWidth;
+          const atStart = evTrack.scrollLeft <= 2;
+          const atEnd = evTrack.scrollLeft >= max - 2;
+          evCarousel.dataset.atStart = String(atStart);
+          evCarousel.dataset.atEnd = String(atEnd || max <= 0);
+          if (evPrev) evPrev.disabled = atStart;
+          if (evNext) evNext.disabled = atEnd || max <= 0;
+          const [a, b] = visibleRange();
+          if (evCount) evCount.textContent = (a === b ? pad2(a + 1) : pad2(a + 1) + '–' + pad2(b + 1)) + ' / ' + pad2(totalEvidence);
+          if (evThumb && evTrack.scrollWidth > 0) {
+            evThumb.style.width = Math.min(100, (evTrack.clientWidth / evTrack.scrollWidth) * 100) + '%';
+            evThumb.style.left = (evTrack.scrollLeft / evTrack.scrollWidth) * 100 + '%';
+          }
+        };
+        evTrack.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateCarousel); } }, { passive: true });
+        window.addEventListener('resize', updateCarousel);
+        window.addEventListener('load', updateCarousel);
+        updateCarousel();
+
+        if (evPrev) evPrev.addEventListener('click', () => goToCard(currentIndex() - pageSize()));
+        if (evNext) evNext.addEventListener('click', () => goToCard(currentIndex() + pageSize()));
+        evTrack.addEventListener('keydown', event => {
+          if (event.key === 'ArrowRight') { event.preventDefault(); goToCard(currentIndex() + pageSize()); }
+          else if (event.key === 'ArrowLeft') { event.preventDefault(); goToCard(currentIndex() - pageSize()); }
+          else if (event.key === 'Home') { event.preventDefault(); goToCard(0); }
+          else if (event.key === 'End') { event.preventDefault(); goToCard(totalEvidence - 1); }
+        });
+
+        /* Arrastre con ratón (en pantallas táctiles el deslizamiento es nativo) */
+        let drag = null, dragMoved = false, settleTimer = null;
+        evTrack.addEventListener('pointerdown', event => {
+          if (event.pointerType !== 'mouse' || event.button !== 0) return;
+          clearTimeout(settleTimer);
+          drag = { x: event.clientX, left: evTrack.scrollLeft };
+          dragMoved = false;
+        });
+        window.addEventListener('pointermove', event => {
+          if (!drag) return;
+          const dx = event.clientX - drag.x;
+          if (!dragMoved && Math.abs(dx) > 6) { dragMoved = true; evTrack.classList.add('is-dragging'); }
+          if (dragMoved) evTrack.scrollLeft = drag.left - dx;
+        });
+        const endDrag = () => {
+          if (!drag) return;
+          const moved = dragMoved;
+          drag = null;
+          if (!moved) return;
+          goToCard(currentIndex());
+          settleTimer = setTimeout(() => evTrack.classList.remove('is-dragging'), reduceMotion ? 0 : 450);
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+        evTrack.addEventListener('click', event => {
+          if (dragMoved) { event.preventDefault(); event.stopPropagation(); dragMoved = false; }
+        }, true);
+        evTrack.addEventListener('dragstart', event => event.preventDefault());
+      }
+
+      const evidenceModal = document.getElementById('evidenceModal');
+      const modalImage = document.getElementById('modalImage');
+      const modalCaption = document.getElementById('modalCaption');
+      const modalCount = document.getElementById('modalCount');
+      const modalClose = document.getElementById('modalClose');
+      const modalPrev = document.getElementById('modalPrev');
+      const modalNext = document.getElementById('modalNext');
+      let currentEvidence = 0;
+      const closeModal = () => { if (evidenceModal && evidenceModal.open) evidenceModal.close(); };
+      const showEvidence = index => {
+        const i = (index + totalEvidence) % totalEvidence;
+        const image = evidenceCards[i].querySelector('img');
+        if (!image) return;
+        currentEvidence = i;
+        modalImage.src = image.currentSrc || image.src;
+        modalImage.alt = image.alt || 'Evidencia del portafolio';
+        const caption = evidenceCards[i].querySelector('figcaption span:first-child');
+        modalCaption.textContent = caption ? caption.textContent : image.alt;
+        if (modalCount) modalCount.textContent = pad2(i + 1) + ' / ' + pad2(totalEvidence);
+        [i - 1, i + 1].forEach(n => {
+          const near = evidenceCards[(n + totalEvidence) % totalEvidence].querySelector('img');
+          if (near) { const preload = new Image(); preload.src = near.currentSrc || near.src; }
+        });
+      };
+      evidenceCards.forEach((card, i) => {
+        const link = card.querySelector('a');
+        if (!link) return;
+        link.addEventListener('click', event => {
+          if (!evidenceModal || typeof evidenceModal.showModal !== 'function') return;
+          event.preventDefault();
+          showEvidence(i);
+          evidenceModal.showModal();
+        });
+      });
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalPrev) modalPrev.addEventListener('click', () => showEvidence(currentEvidence - 1));
+      if (modalNext) modalNext.addEventListener('click', () => showEvidence(currentEvidence + 1));
+      if (evidenceModal) {
+        evidenceModal.addEventListener('click', event => {
+          if (event.target === evidenceModal) closeModal();
+        });
+        evidenceModal.addEventListener('keydown', event => {
+          if (event.key === 'ArrowRight') { event.preventDefault(); showEvidence(currentEvidence + 1); }
+          else if (event.key === 'ArrowLeft') { event.preventDefault(); showEvidence(currentEvidence - 1); }
+        });
+        evidenceModal.addEventListener('close', () => {
+          if (modalImage) modalImage.src = '';
+          if (evTrack) {
+            const [a, b] = visibleRange();
+            if (currentEvidence < a || currentEvidence > b) goToCard(currentEvidence);
+          }
+        });
+      }
+      if (modalImage) {
+        let swipeX = null;
+        modalImage.addEventListener('pointerdown', event => { swipeX = event.clientX; });
+        modalImage.addEventListener('pointerup', event => {
+          if (swipeX === null) return;
+          const dx = event.clientX - swipeX;
+          swipeX = null;
+          if (Math.abs(dx) > 50) showEvidence(currentEvidence + (dx < 0 ? 1 : -1));
+        });
+        modalImage.addEventListener('pointercancel', () => { swipeX = null; });
+        modalImage.addEventListener('dragstart', event => event.preventDefault());
+      }
+
+      document.querySelectorAll('.evidence-card img').forEach(image => {
+        image.addEventListener('error', () => image.closest('.evidence-card')?.classList.add('image-unavailable'), { once: true });
+      });
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
